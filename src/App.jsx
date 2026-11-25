@@ -157,6 +157,7 @@ function App() {
   const [sortDirection, setSortDirection] = useState("asc");
   const [status, setStatus] = useState({ type: "idle", message: "" });
   const [copied, setCopied] = useState(false);
+  const [copyMessage, setCopyMessage] = useState("");
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [loadingFiles, setLoadingFiles] = useState({
     followers: false,
@@ -209,7 +210,7 @@ function App() {
       setLoadingFiles((current) => ({ ...current, [type]: true }));
       setStatus({
         type: "idle",
-        message: `Memproses ${FILE_TYPES[type].filename}...`,
+        message: `Memproses ${FILE_TYPES[type].filename}…`,
       });
       const content = await readFileAsText(file);
       const usernames = parseInstagramUsernames(content, type);
@@ -236,16 +237,23 @@ function App() {
 
   async function loadFromDataFolder() {
     try {
-      setStatus({ type: "idle", message: "Membaca file dari folder data..." });
+      setStatus({ type: "idle", message: "Membaca file dari folder data…" });
 
       const [followersResponse, followingResponse] = await Promise.all([
         fetch("/data/followers_1.json"),
         fetch("/data/following.json"),
       ]);
 
-      if (!followersResponse.ok || !followingResponse.ok) {
+      const followersType = followersResponse.headers.get("content-type") ?? "";
+      const followingType = followingResponse.headers.get("content-type") ?? "";
+      if (
+        !followersResponse.ok ||
+        !followingResponse.ok ||
+        !followersType.includes("json") ||
+        !followingType.includes("json")
+      ) {
         throw new Error(
-          "Pastikan data/followers_1.json dan data/following.json tersedia.",
+          "Pastikan data/followers_1.json dan data/following.json tersedia di folder data.",
         );
       }
 
@@ -285,15 +293,48 @@ function App() {
     setQuery("");
     setActiveTab("notFollowingBack");
     setStatus({ type: "idle", message: "" });
+    setCopied(false);
+    setCopyMessage("");
 
     if (followersInputRef.current) followersInputRef.current.value = "";
     if (followingInputRef.current) followingInputRef.current.value = "";
   }
 
   async function copyResult() {
-    await navigator.clipboard.writeText(filteredResult.join("\n"));
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
+    try {
+      await navigator.clipboard.writeText(filteredResult.join("\n"));
+      setCopied(true);
+      setCopyMessage("Hasil tersalin ke clipboard.");
+      window.setTimeout(() => {
+        setCopied(false);
+        setCopyMessage("");
+      }, 1400);
+    } catch {
+      setCopyMessage(
+        "Gagal menyalin hasil. Gunakan Download CSV sebagai alternatif.",
+      );
+    }
+  }
+
+  function handleTabKeyDown(event) {
+    const currentIndex = RESULT_TABS.findIndex((tab) => tab.id === activeTab);
+    let nextIndex = null;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (currentIndex + 1) % RESULT_TABS.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (currentIndex - 1 + RESULT_TABS.length) % RESULT_TABS.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = RESULT_TABS.length - 1;
+    }
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    const nextId = RESULT_TABS[nextIndex].id;
+    setActiveTab(nextId);
+    document.getElementById(`tab-${nextId}`)?.focus();
   }
 
   function exportResult() {
@@ -329,11 +370,11 @@ function App() {
               onClick={() => setIsGuideOpen(true)}
               aria-label="Buka panduan mendapatkan file JSON Instagram"
             >
-              <CircleHelp size={18} />
+              <CircleHelp size={18} aria-hidden="true" />
               Cara dapat JSON
             </button>
             <a className="github-link" href="/cara-download-data-instagram/">
-              <FileJson size={18} />
+              <FileJson size={18} aria-hidden="true" />
               Panduan data
             </a>
             <a
@@ -342,7 +383,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              <Github size={18} />
+              <Github size={18} aria-hidden="true" />
               GitHub
             </a>
           </div>
@@ -362,14 +403,14 @@ function App() {
               </span>
             </div>
             <button type="button" onClick={loadFromDataFolder}>
-              <FolderOpen size={18} />
+              <FolderOpen size={18} aria-hidden="true" />
               Muat data
             </button>
           </section>
         )}
 
         <section className="privacy-bar" id="privacy" aria-label="Privasi data">
-          <ShieldCheck size={22} />
+          <ShieldCheck size={22} aria-hidden="true" />
           <div>
             <strong>Data diproses lokal di browser</strong>
             <span>
@@ -405,8 +446,15 @@ function App() {
         </section>
 
         {status.message && (
-          <div className={`notice ${status.type}`} role="status">
-            {status.type === "error" ? <X size={18} /> : <Check size={18} />}
+          <div
+            className={`notice ${status.type}`}
+            role={status.type === "error" ? "alert" : "status"}
+          >
+            {status.type === "error" ? (
+              <X size={18} aria-hidden="true" />
+            ) : (
+              <Check size={18} aria-hidden="true" />
+            )}
             <span>{status.message}</span>
           </div>
         )}
@@ -448,7 +496,7 @@ function App() {
               <span className="section-kicker">Follow back rate</span>
               <strong>{followBackRate}%</strong>
             </div>
-            <ShieldCheck size={22} />
+            <ShieldCheck size={22} aria-hidden="true" />
           </div>
           <div className="progress-track" aria-hidden="true">
             <div
@@ -467,6 +515,7 @@ function App() {
           className="results-panel"
           id="results"
           aria-label="Hasil analisis"
+          tabIndex={-1}
         >
           <div className="panel-head">
             <div>
@@ -484,9 +533,9 @@ function App() {
                 aria-label="Ubah urutan hasil"
               >
                 {sortDirection === "asc" ? (
-                  <ArrowDownAZ size={18} />
+                  <ArrowDownAZ size={18} aria-hidden="true" />
                 ) : (
-                  <ArrowUpAZ size={18} />
+                  <ArrowUpAZ size={18} aria-hidden="true" />
                 )}
               </button>
               <button
@@ -497,7 +546,11 @@ function App() {
                 title="Salin hasil"
                 aria-label="Salin hasil"
               >
-                {copied ? <Check size={18} /> : <Clipboard size={18} />}
+                {copied ? (
+                  <Check size={18} aria-hidden="true" />
+                ) : (
+                  <Clipboard size={18} aria-hidden="true" />
+                )}
               </button>
               <button
                 type="button"
@@ -507,7 +560,7 @@ function App() {
                 title="Download CSV"
                 aria-label="Download hasil sebagai CSV"
               >
-                <Download size={18} />
+                <Download size={18} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -516,7 +569,7 @@ function App() {
                 title="Reset"
                 aria-label="Reset semua data"
               >
-                <RotateCcw size={18} />
+                <RotateCcw size={18} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -527,13 +580,17 @@ function App() {
               return (
                 <button
                   key={tab.id}
+                  id={`tab-${tab.id}`}
                   type="button"
                   className={activeTab === tab.id ? "tab active" : "tab"}
                   onClick={() => setActiveTab(tab.id)}
+                  onKeyDown={handleTabKeyDown}
                   role="tab"
                   aria-selected={activeTab === tab.id}
+                  aria-controls="results-panel-content"
+                  tabIndex={activeTab === tab.id ? 0 : -1}
                 >
-                  <Icon size={17} />
+                  <Icon size={17} aria-hidden="true" />
                   <span>{tab.label}</span>
                   <strong>{analysis[tab.id].length}</strong>
                 </button>
@@ -541,52 +598,66 @@ function App() {
             })}
           </div>
 
-          <div className="search-row">
-            <Search size={18} />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Cari username"
-              aria-label="Cari username"
-            />
-          </div>
-
-          <div className="result-meta">
-            <p>{RESULT_TABS.find((tab) => tab.id === activeTab)?.helper}</p>
-            <span>{filteredResult.length.toLocaleString("id-ID")} akun</span>
-          </div>
-
-          <UserList
-            users={filteredResult}
-            empty={
-              !hasBothFiles
-                ? "Upload followers_1.json dan following.json."
-                : "Tidak ada username yang cocok."
-            }
-          />
-          <section
-            className="disclaimer-bar"
-            aria-label="Catatan validitas profil"
+          <div
+            id="results-panel-content"
+            role="tabpanel"
+            aria-labelledby={`tab-${activeTab}`}
+            tabIndex={0}
           >
-            <AlertTriangle
-              size={16}
-              className="disclaimer-icon"
-              aria-hidden="true"
+            <div className="search-row">
+              <Search size={18} aria-hidden="true" />
+              <input
+                type="search"
+                name="username-query"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Cari username…"
+                aria-label="Cari username"
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </div>
+
+            <div className="result-meta">
+              <p>{RESULT_TABS.find((tab) => tab.id === activeTab)?.helper}</p>
+              <span>{filteredResult.length.toLocaleString("id-ID")} akun</span>
+            </div>
+
+            <UserList
+              users={filteredResult}
+              empty={
+                !hasBothFiles
+                  ? "Upload followers_1.json dan following.json."
+                  : "Tidak ada username yang cocok."
+              }
             />
-            <span className="disclaimer-text">
-              Link profil dihasilkan otomatis dari username di file JSON
-              Instagram. Jika link menampilkan "Maaf, halaman ini tidak
-              tersedia" atau "user not found", akun sudah dihapus,
-              dinonaktifkan, atau tidak dapat diakses di Instagram — bukan bug
-              aplikasi. Kami tidak memverifikasi keberadaan profil secara
-              real-time agar data tetap diproses 100% di browser Anda.
-            </span>
-          </section>
+            <section
+              className="disclaimer-bar"
+              aria-label="Catatan validitas profil"
+            >
+              <AlertTriangle
+                size={16}
+                className="disclaimer-icon"
+                aria-hidden="true"
+              />
+              <span className="disclaimer-text">
+                Link profil dihasilkan otomatis dari username di file JSON
+                Instagram. Jika link menampilkan "Maaf, halaman ini tidak
+                tersedia" atau "user not found", akun sudah dihapus,
+                dinonaktifkan, atau tidak dapat diakses di Instagram — bukan bug
+                aplikasi. Kami tidak memverifikasi keberadaan profil secara
+                real-time agar data tetap diproses 100% di browser Anda.
+              </span>
+            </section>
+          </div>
+          <span className="sr-only" role="status" aria-live="polite">
+            {copyMessage}
+          </span>
         </section>
 
         <footer className="app-footer">
           Program ini dibuat dan dikembangkan oleh <strong>ghanirahmans</strong>{" "}
-          untuk sebagai portofolio.
+          sebagai portofolio.
         </footer>
       </section>
 
@@ -596,13 +667,55 @@ function App() {
 }
 
 function GuideModal({ onClose }) {
+  const dialogRef = useRef(null);
+  const previouslyFocusedRef = useRef(null);
+
+  useEffect(() => {
+    previouslyFocusedRef.current = document.activeElement;
+    const dialog = dialogRef.current;
+    const selector =
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const getItems = () => Array.from(dialog?.querySelectorAll(selector) ?? []);
+
+    const items = getItems();
+    if (items.length) items[0].focus();
+    else dialog?.focus();
+
+    function trapFocus(event) {
+      if (event.key !== "Tab" || !dialog) return;
+      const items = getItems();
+      if (!items.length) return;
+
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!dialog.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", trapFocus);
+    return () => {
+      document.removeEventListener("keydown", trapFocus);
+      previouslyFocusedRef.current?.focus?.();
+    };
+  }, []);
+
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
       <section
+        ref={dialogRef}
         className="guide-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby="guide-title"
+        tabIndex={-1}
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="modal-head">
@@ -617,7 +730,7 @@ function GuideModal({ onClose }) {
             title="Tutup"
             aria-label="Tutup panduan"
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -638,7 +751,7 @@ function GuideModal({ onClose }) {
         </ol>
 
         <div className="modal-note">
-          <ShieldCheck size={18} />
+          <ShieldCheck size={18} aria-hidden="true" />
           <p>
             File dipilih dari browser user dan diproses lokal. Aplikasi tidak
             mengupload file JSON ke server.
@@ -671,7 +784,7 @@ function FileDrop({ refInput, type, file, count, isLoading, onFile, onDrop }) {
         onChange={(event) => onFile(type, event.target.files?.[0])}
       />
       <span className="drop-icon">
-        <Icon size={22} />
+        <Icon size={22} aria-hidden="true" />
       </span>
       <span className="drop-copy">
         <strong>{config.label}</strong>
@@ -680,13 +793,13 @@ function FileDrop({ refInput, type, file, count, isLoading, onFile, onDrop }) {
       <span className="drop-action">
         {isLoading ? (
           <>
-            <Loader2 size={16} /> Memproses
+            <Loader2 size={16} aria-hidden="true" /> Memproses…
           </>
         ) : count ? (
           `${count.toLocaleString("id-ID")} akun`
         ) : (
           <>
-            <Upload size={16} /> Pilih
+            <Upload size={16} aria-hidden="true" /> Pilih
           </>
         )}
       </span>
@@ -701,7 +814,7 @@ function Metric({ icon: Icon, label, value, tone }) {
         <span>{label}</span>
         <strong>{value.toLocaleString("id-ID")}</strong>
       </div>
-      <Icon size={22} />
+      <Icon size={22} aria-hidden="true" />
     </article>
   );
 }
@@ -710,7 +823,7 @@ function UserList({ users, empty }) {
   if (!users.length) {
     return (
       <div className="empty-state">
-        <BarChart3 size={28} />
+        <BarChart3 size={28} aria-hidden="true" />
         <p>{empty}</p>
       </div>
     );
@@ -720,12 +833,13 @@ function UserList({ users, empty }) {
     <ul className="user-list">
       {users.map((username) => (
         <li key={username}>
-          <FileJson size={16} />
+          <FileJson size={16} aria-hidden="true" />
           <span>@{username}</span>
           <a
             href={`https://www.instagram.com/${username}/`}
             target="_blank"
             rel="noreferrer"
+            aria-label={`Buka profil @${username} di tab baru`}
           >
             Buka
           </a>
