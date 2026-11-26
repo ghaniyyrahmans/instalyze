@@ -57,11 +57,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    params.set("tab", activeTab);
-    params.set("q", query);
-    params.set("sort", sortDirection);
-    history.replaceState(null, "", `${location.pathname}?${params.toString()}`);
+    const params = new URLSearchParams();
+    if (activeTab !== "notFollowingBack") params.set("tab", activeTab);
+    if (query) params.set("q", query);
+    if (sortDirection !== "asc") params.set("sort", sortDirection);
+    const search = params.toString();
+    history.replaceState(
+      null,
+      "",
+      `${location.pathname}${search ? `?${search}` : ""}`,
+    );
   }, [activeTab, query, sortDirection]);
 
   useEffect(() => {
@@ -78,6 +83,15 @@ export default function App() {
     setQuery("");
     setActiveTab("notFollowingBack");
     setSortDirection("asc");
+  }
+
+  function handleBrandClick() {
+    setQuery("");
+    setActiveTab("notFollowingBack");
+    setSortDirection("asc");
+    history.replaceState(null, "", location.pathname);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
   function handleExport(usernames, tab) {
@@ -99,49 +113,56 @@ export default function App() {
       </a>
 
       <header className="app-header workspace">
-        <a className="wordmark" href="#page-title" translate="no">
-          <img
-            className="brand-mark"
-            src="/logo/instalyze-lft.svg"
-            alt=""
-            width="44"
-            height="24"
-          />
-          <span translate="no">instalyze</span>
-        </a>
         <nav className="header-nav" aria-label={t("nav.main")}>
+          <button
+            type="button"
+            className="wordmark"
+            onClick={handleBrandClick}
+            translate="no"
+          >
+            <img
+              className="brand-mark"
+              src="/logo/instalyze-lft.svg"
+              alt=""
+              width="44"
+              height="24"
+            />
+            <span translate="no">instalyze</span>
+          </button>
           <a className="header-link" href={RESOURCE_LINKS.docs[locale]}>
             <FileJson size={16} aria-hidden="true" />
             {t("nav.docs")}
           </a>
-          <a
-            className="header-link"
-            href={RESOURCE_LINKS.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github size={16} aria-hidden="true" />
-            {t("nav.github")}
-          </a>
-          <button
-            type="button"
-            className="theme-toggle icon-button"
-            aria-pressed={theme === "dark"}
-            aria-label={theme === "dark" ? t("theme.light") : t("theme.dark")}
-            title={theme === "dark" ? t("theme.light") : t("theme.dark")}
-            onClick={toggleTheme}
-          >
-            {theme === "dark" ? (
-              <Sun size={16} aria-hidden="true" />
-            ) : (
-              <Moon size={16} aria-hidden="true" />
-            )}
-            <span className="sr-only">
-              {theme === "dark" ? t("theme.light") : t("theme.dark")}
-            </span>
-          </button>
+          <div className="header-utilities">
+            <a
+              className="header-link"
+              href={RESOURCE_LINKS.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Github size={16} aria-hidden="true" />
+              {t("nav.github")}
+            </a>
+            <LocaleSwitcher locale={locale} setLocale={setLocale} t={t} />
+            <button
+              type="button"
+              className="theme-toggle icon-button"
+              aria-pressed={theme === "dark"}
+              aria-label={theme === "dark" ? t("theme.light") : t("theme.dark")}
+              title={theme === "dark" ? t("theme.light") : t("theme.dark")}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? (
+                <Sun size={16} aria-hidden="true" />
+              ) : (
+                <Moon size={16} aria-hidden="true" />
+              )}
+              <span className="sr-only">
+                {theme === "dark" ? t("theme.light") : t("theme.dark")}
+              </span>
+            </button>
+          </div>
         </nav>
-        <LocaleSwitcher locale={locale} setLocale={setLocale} t={t} />
       </header>
 
       <main className="workspace">
