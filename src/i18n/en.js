@@ -13,6 +13,7 @@ const en = {
   "nav.main": "Main navigation",
   "nav.docs": "Data guide",
   "nav.github": "GitHub",
+  "nav.menu": "Menu",
   "locale.label": "Language",
   "locale.id": "ID",
   "locale.en": "EN",

@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CircleHelp,
   FileJson,
   Github,
+  Menu,
   Moon,
   ShieldCheck,
   Sun,
@@ -45,6 +46,8 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [sortDirection, setSortDirection] = useState("asc");
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -77,6 +80,17 @@ export default function App() {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    function closeMenuOnEscape(event) {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      menuButtonRef.current?.focus();
+    }
+    window.addEventListener("keydown", closeMenuOnEscape);
+    return () => window.removeEventListener("keydown", closeMenuOnEscape);
+  }, [isMenuOpen]);
 
   function handleReset() {
     store.resetAll();
@@ -129,11 +143,25 @@ export default function App() {
             />
             <span translate="no">instalyze</span>
           </button>
-          <a className="header-link" href={RESOURCE_LINKS.docs[locale]}>
-            <FileJson size={16} aria-hidden="true" />
-            {t("nav.docs")}
-          </a>
-          <div className="header-utilities">
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={isMenuOpen}
+            aria-controls="header-menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <Menu size={18} aria-hidden="true" />
+            {t("nav.menu")}
+          </button>
+          <div
+            id="header-menu"
+            className={`header-menu${isMenuOpen ? " open" : ""}`}
+          >
+            <a className="header-link" href={RESOURCE_LINKS.docs[locale]}>
+              <FileJson size={16} aria-hidden="true" />
+              {t("nav.docs")}
+            </a>
             <a
               className="header-link"
               href={RESOURCE_LINKS.github}
@@ -143,24 +171,28 @@ export default function App() {
               <Github size={16} aria-hidden="true" />
               {t("nav.github")}
             </a>
-            <LocaleSwitcher locale={locale} setLocale={setLocale} t={t} />
-            <button
-              type="button"
-              className="theme-toggle icon-button"
-              aria-pressed={theme === "dark"}
-              aria-label={theme === "dark" ? t("theme.light") : t("theme.dark")}
-              title={theme === "dark" ? t("theme.light") : t("theme.dark")}
-              onClick={toggleTheme}
-            >
-              {theme === "dark" ? (
-                <Sun size={16} aria-hidden="true" />
-              ) : (
-                <Moon size={16} aria-hidden="true" />
-              )}
-              <span className="sr-only">
-                {theme === "dark" ? t("theme.light") : t("theme.dark")}
-              </span>
-            </button>
+            <div className="menu-utilities">
+              <LocaleSwitcher locale={locale} setLocale={setLocale} t={t} />
+              <button
+                type="button"
+                className="theme-toggle icon-button"
+                aria-pressed={theme === "dark"}
+                aria-label={
+                  theme === "dark" ? t("theme.light") : t("theme.dark")
+                }
+                title={theme === "dark" ? t("theme.light") : t("theme.dark")}
+                onClick={toggleTheme}
+              >
+                {theme === "dark" ? (
+                  <Sun size={16} aria-hidden="true" />
+                ) : (
+                  <Moon size={16} aria-hidden="true" />
+                )}
+                <span className="sr-only">
+                  {theme === "dark" ? t("theme.light") : t("theme.dark")}
+                </span>
+              </button>
+            </div>
           </div>
         </nav>
       </header>
@@ -239,19 +271,32 @@ export default function App() {
       </main>
 
       <footer className="app-footer workspace">
-        <nav className="footer-links" aria-label={t("footer.guides")}>
-          <a href="/cek-unfollowers-instagram-tanpa-login/">
-            {t("footer.guide.noLogin")}
-          </a>
-          <a href="/cara-melihat-siapa-yang-unfollow-akun-ig/">
-            {t("footer.guide.seeUnfollow")}
-          </a>
-          <a href={RESOURCE_LINKS.docs.id}>{t("footer.guide.download")}</a>
-          <a href="/instagram-unfollower-checker/">
-            {t("footer.guide.en")}
-          </a>
+        <nav className="footer-guides" aria-labelledby="footer-guides-label">
+          <span className="footer-guides-label" id="footer-guides-label">
+            {t("footer.guides")}
+          </span>
+          <ul className="footer-guide-list">
+            <li>
+              <a href="/cek-unfollowers-instagram-tanpa-login/">
+                {t("footer.guide.noLogin")}
+              </a>
+            </li>
+            <li>
+              <a href="/cara-melihat-siapa-yang-unfollow-akun-ig/">
+                {t("footer.guide.seeUnfollow")}
+              </a>
+            </li>
+            <li>
+              <a href={RESOURCE_LINKS.docs.id}>{t("footer.guide.download")}</a>
+            </li>
+            <li>
+              <a href="/instagram-unfollower-checker/">
+                {t("footer.guide.en")}
+              </a>
+            </li>
+          </ul>
         </nav>
-        <span>{t("footer")}</span>
+        <span className="footer-note">{t("footer")}</span>
       </footer>
 
       {isGuideOpen && (

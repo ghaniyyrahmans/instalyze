@@ -224,6 +224,7 @@ button:active:not(:disabled) {
   flex: 0 1 auto;
   min-width: 0;
   min-height: 44px;
+  margin-right: auto;
   padding: 0;
   border: 0;
   background: none;
@@ -240,7 +241,7 @@ button:active:not(:disabled) {
   object-fit: cover;
 }
 
-/* Brand, then nav link, then utilities. On mobile the utilities wrap to row 2. */
+/* Mobile keeps one compact row: brand + labelled Menu. The panel holds the links and utilities. */
 .header-nav {
   display: flex;
   align-items: center;
@@ -248,12 +249,55 @@ button:active:not(:disabled) {
   gap: var(--space-3) var(--space-2);
 }
 
-.header-utilities {
+.menu-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.menu-toggle:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+}
+
+.menu-toggle:active {
+  background: var(--color-surface-soft);
+}
+
+.header-menu {
+  display: none;
+}
+
+.header-menu.open {
   display: flex;
   flex: 1 1 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.header-menu.open .header-link {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.menu-utilities {
+  display: flex;
   align-items: center;
-  justify-content: flex-end;
-  min-width: 0;
+  justify-content: space-between;
   gap: var(--space-2);
 }
 
@@ -1066,25 +1110,58 @@ button:active:not(:disabled) {
   text-align: center;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-4);
-  margin-bottom: var(--space-3);
+.footer-guides {
+  width: min(42rem, 100%);
+  margin: 0 auto var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: left;
 }
 
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-primary-ink);
+.footer-guides-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.82rem;
   font-weight: 750;
 }
 
-.footer-links a:hover {
+.footer-guide-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-guide-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-primary-ink);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.footer-guide-list a:hover {
+  background: var(--color-primary-soft);
   text-decoration: underline;
+}
+
+.footer-note {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+@media (min-width: 480px) {
+  .footer-guide-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .modal-backdrop {
@@ -1247,12 +1324,26 @@ button:active:not(:disabled) {
 }
 
 @media (min-width: 600px) {
-  .wordmark {
-    margin-right: auto;
+  .menu-toggle {
+    display: none;
   }
 
-  .header-utilities {
+  .header-menu,
+  .header-menu.open {
+    display: flex;
     flex: 0 1 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .header-menu.open .header-link {
+    width: auto;
+    justify-content: center;
   }
 }
 

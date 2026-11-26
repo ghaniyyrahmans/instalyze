@@ -13,6 +13,7 @@ const id = {
   "nav.main": "Navigasi utama",
   "nav.docs": "Panduan data",
   "nav.github": "GitHub",
+  "nav.menu": "Menu",
   "locale.label": "Bahasa",
   "locale.id": "ID",
   "locale.en": "EN",
