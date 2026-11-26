@@ -8,8 +8,6 @@ const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
 const OG_IMAGE = {
   url: `${SITE_URL}/og-image.png`,
-  width: '1200',
-  height: '630',
   title: 'instalyze - Cek Unfollowers dan Mutual Instagram',
 };
 
@@ -65,8 +63,6 @@ function absoluteUrl(routePath) {
 function buildImageTag(image) {
   return `    <image:image>
       <image:loc>${escapeXml(image.url)}</image:loc>
-      <image:width>${escapeXml(image.width)}</image:width>
-      <image:height>${escapeXml(image.height)}</image:height>
       <image:title>${escapeXml(image.title)}</image:title>
     </image:image>`;
 }
