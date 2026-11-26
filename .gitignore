@@ -5,3 +5,4 @@ data/*.json
 data/*.zip
 node_modules/
 dist/
+anti-slop/

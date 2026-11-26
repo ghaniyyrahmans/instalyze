@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   Sun,
 } from "lucide-react";
-import { RESOURCE_LINKS } from "./config.js";
+import { RESOURCE_LINKS, RESULT_TABS } from "./config.js";
 import { useInstagramData } from "./hooks/useInstagramData.js";
 import { useLocale } from "./i18n/index.js";
 import { downloadText, toCsv } from "./lib/export.js";
@@ -45,6 +45,24 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [sortDirection, setSortDirection] = useState("asc");
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tab = params.get("tab");
+    if (tab && RESULT_TABS.some((t) => t.id === tab)) setActiveTab(tab);
+    const q = params.get("q");
+    if (q !== null) setQuery(q);
+    const sort = params.get("sort");
+    if (sort === "asc" || sort === "desc") setSortDirection(sort);
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    params.set("tab", activeTab);
+    params.set("q", query);
+    params.set("sort", sortDirection);
+    history.replaceState(null, "", `${location.pathname}?${params.toString()}`);
+  }, [activeTab, query, sortDirection]);
 
   useEffect(() => {
     function closeOnEscape(event) {
@@ -89,7 +107,7 @@ export default function App() {
             width="44"
             height="24"
           />
-          <span>instalyze</span>
+          <span translate="no">instalyze</span>
         </a>
         <nav className="header-nav" aria-label={t("nav.main")}>
           <a className="header-link" href={RESOURCE_LINKS.docs[locale]}>
@@ -105,19 +123,25 @@ export default function App() {
             <Github size={16} aria-hidden="true" />
             {t("nav.github")}
           </a>
+          <button
+            type="button"
+            className="theme-toggle icon-button"
+            aria-pressed={theme === "dark"}
+            aria-label={theme === "dark" ? t("theme.light") : t("theme.dark")}
+            title={theme === "dark" ? t("theme.light") : t("theme.dark")}
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? (
+              <Sun size={16} aria-hidden="true" />
+            ) : (
+              <Moon size={16} aria-hidden="true" />
+            )}
+            <span className="sr-only">
+              {theme === "dark" ? t("theme.light") : t("theme.dark")}
+            </span>
+          </button>
         </nav>
         <LocaleSwitcher locale={locale} setLocale={setLocale} t={t} />
-        <button
-          type="button"
-          className="theme-toggle"
-          aria-pressed={theme === "dark"}
-          aria-label={theme === "dark" ? t("theme.light") : t("theme.dark")}
-          title={theme === "dark" ? t("theme.light") : t("theme.dark")}
-          onClick={toggleTheme}
-        >
-          {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-          <span className="sr-only">{theme === "dark" ? t("theme.light") : t("theme.dark")}</span>
-        </button>
       </header>
 
       <main className="workspace">

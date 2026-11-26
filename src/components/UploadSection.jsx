@@ -60,6 +60,7 @@ export default function UploadSection({
             type="file"
             accept=".zip,.json,application/zip,application/json"
             multiple
+            autoComplete="off"
             onChange={(event) => {
               addUploads(event.target.files);
               event.target.value = "";
@@ -123,6 +124,7 @@ export default function UploadSection({
                     type="file"
                     accept=".json,application/json"
                     multiple
+                    autoComplete="off"
                     onChange={(event) => {
                       addFiles(type, event.target.files);
                       event.target.value = "";

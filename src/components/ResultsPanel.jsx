@@ -132,8 +132,8 @@ export default function ResultsPanel({
             title={t("results.sort")}
             aria-label={
               sortDirection === "asc"
-                ? t("results.sortAsc")
-                : t("results.sortDesc")
+                ? `${t("results.sortAsc")} (A-Z)`
+                : `${t("results.sortDesc")} (Z-A)`
             }
           >
             {sortDirection === "asc" ? (
