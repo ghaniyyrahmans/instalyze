@@ -2,6 +2,12 @@ const id = {
   "meta.title": "instalyze - Cek Unfollowers dan Mutual Instagram",
   "meta.description":
     "Cek siapa yang tidak follow back Instagram dan temukan mutual followers dari export JSON. Diproses di browser tanpa upload data.",
+  "og.title": "instalyze - Cek Unfollowers dan Mutual Instagram",
+  "og.description":
+    "Upload ZIP atau file JSON Instagram untuk cek unfollowers, mutual followers, dan following. Diproses lokal di browser tanpa upload data.",
+  "twitter.title": "instalyze - Cek Unfollowers dan Mutual Instagram",
+  "twitter.description":
+    "Cek unfollowers dan mutual followers Instagram dari file JSON. Diproses di browser, tanpa upload data.",
 
   "nav.skip": "Lewati ke hasil",
   "nav.main": "Navigasi utama",

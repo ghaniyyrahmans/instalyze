@@ -6,16 +6,30 @@ const SITE_URL = (process.env.SITE_URL || 'https://instalyze.ghaniyyirrahmans.me
 const LASTMOD = process.env.SITEMAP_LASTMOD || new Date().toISOString().slice(0, 10);
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
+const OG_IMAGE = {
+  url: `${SITE_URL}/og-image.png`,
+  width: '1200',
+  height: '630',
+  title: 'instalyze - Cek Unfollowers dan Mutual Instagram',
+};
+
 const routes = [
   {
     path: '/',
     changefreq: 'monthly',
     priority: '1.0',
+    image: OG_IMAGE,
+    alternates: [
+      { hreflang: 'id', path: '/' },
+      { hreflang: 'en', path: '/?lang=en' },
+      { hreflang: 'x-default', path: '/' },
+    ],
   },
   {
     path: '/cara-download-data-instagram/',
     changefreq: 'monthly',
     priority: '0.8',
+    image: OG_IMAGE,
     alternates: [
       { hreflang: 'id', path: '/cara-download-data-instagram/' },
       { hreflang: 'en', path: '/how-to-download-instagram-data/' },
@@ -26,6 +40,7 @@ const routes = [
     path: '/how-to-download-instagram-data/',
     changefreq: 'monthly',
     priority: '0.8',
+    image: OG_IMAGE,
     alternates: [
       { hreflang: 'id', path: '/cara-download-data-instagram/' },
       { hreflang: 'en', path: '/how-to-download-instagram-data/' },
@@ -47,6 +62,15 @@ function absoluteUrl(routePath) {
   return `${SITE_URL}${routePath.startsWith('/') ? routePath : `/${routePath}`}`;
 }
 
+function buildImageTag(image) {
+  return `    <image:image>
+      <image:loc>${escapeXml(image.url)}</image:loc>
+      <image:width>${escapeXml(image.width)}</image:width>
+      <image:height>${escapeXml(image.height)}</image:height>
+      <image:title>${escapeXml(image.title)}</image:title>
+    </image:image>`;
+}
+
 function buildSitemap() {
   const urls = routes
     .map((route) => {
@@ -56,17 +80,19 @@ function buildSitemap() {
         )
         .join('\n');
 
+      const imageTag = route.image ? buildImageTag(route.image) : '';
+
       return `  <url>
     <loc>${escapeXml(absoluteUrl(route.path))}</loc>
     <lastmod>${escapeXml(LASTMOD)}</lastmod>
     <changefreq>${escapeXml(route.changefreq)}</changefreq>
     <priority>${escapeXml(route.priority)}</priority>
-${alternates ? `${alternates}\n` : ''}  </url>`;
+${imageTag ? `${imageTag}\n` : ''}${alternates ? `${alternates}\n` : ''}  </url>`;
     })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
 </urlset>
 `;

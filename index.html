@@ -12,7 +12,12 @@
     <meta name="theme-color" content="#0f766e" />
     <meta name="application-name" content="instalyze" />
     <link rel="icon" type="image/svg+xml" href="/logo/instalyze-lft.svg" />
+    <link rel="apple-touch-icon" href="/logo/instalyze-lft.svg" />
     <link rel="canonical" href="https://instalyze.ghaniyyirrahmans.me/" />
+    <link rel="alternate" hreflang="id" href="https://instalyze.ghaniyyirrahmans.me/" />
+    <link rel="alternate" hreflang="en" href="https://instalyze.ghaniyyirrahmans.me/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://instalyze.ghaniyyirrahmans.me/" />
+    <link rel="manifest" href="/manifest.json" />
     <script>
       (function () {
         try {
@@ -29,6 +34,7 @@
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="instalyze" />
     <meta property="og:title" content="instalyze - Cek Unfollowers dan Mutual Instagram" />
     <meta
@@ -50,21 +56,55 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "instalyze",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "url": "https://instalyze.ghaniyyirrahmans.me/",
-        "description": "Cek siapa yang tidak follow back Instagram dan temukan mutual followers dari file JSON. Find Instagram unfollowers, mutual followers, followers, and following locally in your browser.",
-        "author": {
-          "@type": "Person",
-          "name": "Ghaniyyir Rahman S"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "IDR"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "instalyze",
+            "url": "https://instalyze.ghaniyyirrahmans.me/",
+            "logo": "https://instalyze.ghaniyyirrahmans.me/logo/instalyze-lft.svg",
+            "sameAs": [
+              "https://github.com/ghaniyyrahmans/instalyze"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "instalyze",
+            "url": "https://instalyze.ghaniyyirrahmans.me/",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://instalyze.ghaniyyirrahmans.me/",
+              "query-input": "required"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Beranda",
+                "item": "https://instalyze.ghaniyyirrahmans.me/"
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "instalyze",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Web",
+            "url": "https://instalyze.ghaniyyirrahmans.me/",
+            "description": "Cek siapa yang tidak follow back Instagram dan temukan mutual followers dari file JSON. Find Instagram unfollowers, mutual followers, followers, and following locally in your browser.",
+            "author": {
+              "@type": "Person",
+              "name": "Ghaniyyir Rahman S"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "IDR"
+            }
+          }
+        ]
       }
     </script>
     <title>instalyze - Cek Unfollowers dan Mutual Instagram</title>

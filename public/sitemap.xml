@@ -1,16 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://instalyze.ghaniyyirrahmans.me/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://instalyze.ghaniyyirrahmans.me/og-image.png</image:loc>
+      <image:width>1200</image:width>
+      <image:height>630</image:height>
+      <image:title>instalyze - Cek Unfollowers dan Mutual Instagram</image:title>
+    </image:image>
+    <xhtml:link rel="alternate" hreflang="id" href="https://instalyze.ghaniyyirrahmans.me/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://instalyze.ghaniyyirrahmans.me/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://instalyze.ghaniyyirrahmans.me/" />
   </url>
   <url>
     <loc>https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://instalyze.ghaniyyirrahmans.me/og-image.png</image:loc>
+      <image:width>1200</image:width>
+      <image:height>630</image:height>
+      <image:title>instalyze - Cek Unfollowers dan Mutual Instagram</image:title>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="id" href="https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://instalyze.ghaniyyirrahmans.me/how-to-download-instagram-data/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/" />
@@ -20,6 +35,12 @@
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://instalyze.ghaniyyirrahmans.me/og-image.png</image:loc>
+      <image:width>1200</image:width>
+      <image:height>630</image:height>
+      <image:title>instalyze - Cek Unfollowers dan Mutual Instagram</image:title>
+    </image:image>
     <xhtml:link rel="alternate" hreflang="id" href="https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://instalyze.ghaniyyirrahmans.me/how-to-download-instagram-data/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/" />

@@ -47,6 +47,31 @@ export function useLocale() {
       description.content = translate(locale, "meta.description");
     }
 
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.content = translate(locale, "og.title");
+    }
+
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+      ogDesc.content = translate(locale, "og.description");
+    }
+
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) {
+      ogLocale.content = locale === "id" ? "id_ID" : "en_US";
+    }
+
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) {
+      twitterTitle.content = translate(locale, "twitter.title");
+    }
+
+    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDesc) {
+      twitterDesc.content = translate(locale, "twitter.description");
+    }
+
     try {
       window.localStorage.setItem(STORAGE_KEY, locale);
     } catch {

@@ -2,6 +2,12 @@ const en = {
   "meta.title": "instalyze - Check Instagram Unfollowers and Mutuals",
   "meta.description":
     "Check who does not follow you back on Instagram and find mutual followers from a JSON export. Processed in your browser, with no data upload.",
+  "og.title": "instalyze - Check Instagram Unfollowers and Mutuals",
+  "og.description":
+    "Upload a ZIP or JSON files from your Instagram data export to check unfollowers, mutual followers, followers, and following locally in your browser.",
+  "twitter.title": "instalyze - Check Instagram Unfollowers and Mutuals",
+  "twitter.description":
+    "Check who does not follow you back on Instagram and find mutual followers from a JSON export. Processed in your browser, no data upload.",
 
   "nav.skip": "Skip to results",
   "nav.main": "Main navigation",

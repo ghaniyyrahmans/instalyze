@@ -1,0 +1,23 @@
+{
+  "name": "instalyze",
+  "short_name": "instalyze",
+  "description": "Cek siapa yang tidak follow back Instagram dan temukan mutual followers dari file JSON. Diproses di browser tanpa upload data.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "id",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/logo/instalyze-lft.svg",
+      "sizes": "44x24",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["utilities", "productivity", "social"],
+  "related_applications": []
+}
