@@ -162,7 +162,21 @@ export default function App() {
         />
       </main>
 
-      <footer className="app-footer workspace">{t("footer")}</footer>
+      <footer className="app-footer workspace">
+        <nav className="footer-links" aria-label={t("footer.guides")}>
+          <a href="/cek-unfollowers-instagram-tanpa-login/">
+            {t("footer.guide.noLogin")}
+          </a>
+          <a href="/cara-melihat-siapa-yang-unfollow-akun-ig/">
+            {t("footer.guide.seeUnfollow")}
+          </a>
+          <a href={RESOURCE_LINKS.docs.id}>{t("footer.guide.download")}</a>
+          <a href="/instagram-unfollower-checker/">
+            {t("footer.guide.en")}
+          </a>
+        </nav>
+        <span>{t("footer")}</span>
+      </footer>
 
       {isGuideOpen && (
         <GuideModal onClose={() => setIsGuideOpen(false)} t={t} />

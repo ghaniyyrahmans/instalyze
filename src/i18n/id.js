@@ -130,6 +130,11 @@ const id = {
 
   footer:
     "Program ini dibuat dan dikembangkan oleh ghaniyyrahmans sebagai portofolio.",
+  "footer.guides": "Panduan terkait",
+  "footer.guide.noLogin": "Cek tanpa login",
+  "footer.guide.seeUnfollow": "Melihat yang unfollow",
+  "footer.guide.download": "Download data JSON",
+  "footer.guide.en": "English guide",
 };
 
 export default id;

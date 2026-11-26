@@ -45,6 +45,36 @@ const routes = [
       { hreflang: 'x-default', path: '/cara-download-data-instagram/' },
     ],
   },
+  {
+    path: '/cek-unfollowers-instagram-tanpa-login/',
+    changefreq: 'monthly',
+    priority: '0.7',
+    image: OG_IMAGE,
+    alternates: [
+      { hreflang: 'id', path: '/cek-unfollowers-instagram-tanpa-login/' },
+      { hreflang: 'x-default', path: '/cek-unfollowers-instagram-tanpa-login/' },
+    ],
+  },
+  {
+    path: '/cara-melihat-siapa-yang-unfollow-akun-ig/',
+    changefreq: 'monthly',
+    priority: '0.7',
+    image: OG_IMAGE,
+    alternates: [
+      { hreflang: 'id', path: '/cara-melihat-siapa-yang-unfollow-akun-ig/' },
+      { hreflang: 'x-default', path: '/cara-melihat-siapa-yang-unfollow-akun-ig/' },
+    ],
+  },
+  {
+    path: '/instagram-unfollower-checker/',
+    changefreq: 'monthly',
+    priority: '0.7',
+    image: OG_IMAGE,
+    alternates: [
+      { hreflang: 'en', path: '/instagram-unfollower-checker/' },
+      { hreflang: 'x-default', path: '/instagram-unfollower-checker/' },
+    ],
+  },
 ];
 
 function escapeXml(value) {

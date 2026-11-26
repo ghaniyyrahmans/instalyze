@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cara Melihat Siapa yang Unfollow Akun IG Kamu | instalyze</title>
+    <meta
+      name="description"
+      content="Instagram tidak punya menu resmi untuk melihat siapa yang unfollow. Ini cara melihatnya lewat data export JSON, tanpa login ke aplikasi pihak ketiga."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" type="image/svg+xml" href="/logo/instalyze-lft.svg" />
+    <link rel="canonical" href="https://instalyze.ghaniyyirrahmans.me/cara-melihat-siapa-yang-unfollow-akun-ig/" />
+    <link rel="alternate" hreflang="id" href="https://instalyze.ghaniyyirrahmans.me/cara-melihat-siapa-yang-unfollow-akun-ig/" />
+    <link rel="alternate" hreflang="x-default" href="https://instalyze.ghaniyyirrahmans.me/cara-melihat-siapa-yang-unfollow-akun-ig/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="instalyze" />
+    <meta property="og:title" content="Cara Melihat Siapa yang Unfollow Akun IG Kamu" />
+    <meta
+      property="og:description"
+      content="Bandingkan followers dan following dari export Instagram untuk tahu siapa yang unfollow akun kamu."
+    />
+    <meta property="og:url" content="https://instalyze.ghaniyyirrahmans.me/cara-melihat-siapa-yang-unfollow-akun-ig/" />
+    <meta property="og:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo instalyze untuk cek unfollowers Instagram dari file JSON" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cara Melihat Siapa yang Unfollow Akun IG Kamu" />
+    <meta
+      name="twitter:description"
+      content="Instagram tidak menampilkan daftar unfollowers. Ini cara melihatnya dari file JSON export Instagram."
+    />
+    <meta name="twitter:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "Cara melihat siapa yang unfollow akun Instagram",
+        "description": "Cara mengetahui siapa yang berhenti mengikuti akun Instagram dengan membandingkan data followers dan following dari export resmi.",
+        "dateModified": "2026-11-26",
+        "totalTime": "PT10M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Unduh data akun",
+            "text": "Buka Accounts Center dan minta download data Instagram dalam format JSON."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Pilih Followers and following",
+            "text": "Pada Select types of information, centang hanya Followers and following."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Temukan file JSON",
+            "text": "Buka folder followers_and_following dan ambil followers_1.json serta following.json."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Unggah ke instalyze",
+            "text": "Masukkan file atau ZIP export ke area upload instalyze."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Baca hasil perbandingan",
+            "text": "Lihat daftar akun yang tidak follow back, yang belum Anda follow, dan mutual followers."
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #192231;
+        background: #f4f6f8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f4f6f8;
+      }
+
+      main {
+        width: min(46rem, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 2rem 0 3rem;
+      }
+
+      a {
+        color: #0f766e;
+        font-weight: 750;
+        touch-action: manipulation;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #115e59;
+        outline-offset: 2px;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 44px;
+        margin-bottom: 1.25rem;
+        text-decoration: none;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 1.35rem + 2vw, 3.25rem);
+        line-height: 1.05;
+        text-wrap: balance;
+      }
+
+      h2 {
+        margin-top: 2rem;
+        text-wrap: balance;
+      }
+
+      h3 {
+        margin: 1.5rem 0 0.5rem;
+        text-wrap: balance;
+      }
+
+      .updated {
+        margin-top: 2rem;
+        color: #667085;
+        font-size: 0.9rem;
+      }
+
+      p,
+      li {
+        color: #425064;
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      ol,
+      ul {
+        padding-left: 1.35rem;
+      }
+
+      .panel {
+        margin-top: 1.5rem;
+        border: 1px solid #d9e0e8;
+        border-radius: 0.5rem;
+        background: #ffffff;
+        padding: 1rem;
+      }
+
+      .related {
+        margin-top: 1rem;
+      }
+
+      .related li {
+        margin-bottom: 0.35rem;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin-top: 1rem;
+        border-radius: 0.5rem;
+        background: #115e59;
+        color: #ffffff;
+        padding: 0 1rem;
+        text-decoration: none;
+      }
+
+      .cta:hover {
+        background: #0f766e;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/"><img src="/logo/instalyze-lft.svg" alt="" width="44" height="24" style="object-fit: cover" />Kembali ke instalyze</a>
+      <h1>Cara Melihat Siapa yang Unfollow Akun IG Kamu</h1>
+      <p>
+        Instagram tidak menyediakan menu resmi untuk melihat siapa yang berhenti mengikuti akun Anda. Cara yang bisa dilakukan adalah membandingkan daftar followers dan following dari data export resmi Instagram.
+      </p>
+
+      <section class="panel">
+        <h2>Kenapa Instagram tidak menampilkannya?</h2>
+        <p>
+          Aplikasi Instagram menampilkan jumlah pengikut dan akun yang Anda ikuti, tetapi tidak menyediakan daftar perubahan dari waktu ke waktu. Karena itu, melihat siapa yang unfollow membutuhkan dua daftar: siapa yang mengikuti Anda sekarang dan siapa yang Anda ikuti sekarang. Membandingkan keduanya akan menunjukkan akun yang tidak saling mengikuti.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Cara melihatnya dari data Instagram</h2>
+        <ol>
+          <li>Buka <a href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noreferrer">Accounts Center</a>, lalu pilih <strong>Your information and permissions</strong>.</li>
+          <li>Pilih <strong>Download your information</strong> dan buat request download untuk akun yang ingin dicek.</li>
+          <li>Pada <strong>Select types of information</strong>, centang hanya <strong>Followers and following</strong> dan pilih format <strong>JSON</strong>.</li>
+          <li>Setelah file siap, cari folder <strong>followers_and_following</strong>. Isinya biasanya <strong>followers_1.json</strong> dan <strong>following.json</strong>.</li>
+          <li>Unggah file atau ZIP tersebut ke instalyze, lalu buka tab <strong>Tidak Follow Back</strong>.</li>
+        </ol>
+        <p>
+          Jika ZIP tidak ingin diekstrak, unggah saja langsung. instalyze mencari file yang dibutuhkan di dalam ZIP.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Hasil yang mungkin muncul</h2>
+        <p>
+          Perbandingan menghasilkan tiga daftar. <strong>Tidak Follow Back</strong> berisi akun yang Anda ikuti tetapi tidak mengikuti balik. <strong>Belum Anda Follow</strong> berisi akun yang mengikuti Anda tetapi belum Anda ikuti balik. <strong>Mutual</strong> berisi akun yang saling mengikuti.
+        </p>
+      </section>
+
+      <p class="updated">Terakhir diperbarui: 26 November 2026</p>
+
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+
+      <h3>Apakah bisa melihat unfollowers langsung di aplikasi Instagram?</h3>
+      <p>
+        Tidak. Instagram tidak menampilkan daftar orang yang berhenti mengikuti akun Anda. Satu-satunya cara resmi adalah membandingkan data followers dan following yang bisa Anda unduh dari Accounts Center.
+      </p>
+
+      <h3>Apakah akun privat bisa dicek?</h3>
+      <p>
+        Bisa. Data export berisi daftar pengikut dan akun yang Anda ikuti, termasuk dari akun privat, selama Anda pemilik akun dan bisa mengunduh data sendiri.
+      </p>
+
+      <h3>Apakah hasilnya selalu akurat?</h3>
+      <p>
+        Hasil menggambarkan kondisi pada saat Anda mengunduh data. Jika ada perubahan setelah itu, unduh data terbaru dan ulangi. instalyze tidak terhubung ke akun Instagram dan tidak memperbarui data secara langsung.
+      </p>
+
+      <h3>Apakah harus mem-follow balik semua yang muncul?</h3>
+      <p>
+        Tidak. Daftar ini hanya informasi. Anda bisa menyalin atau mengunduh hasilnya sebagai CSV untuk ditinjau sendiri, tanpa mengubah siapa pun yang Anda ikuti.
+      </p>
+
+      <h2>Panduan terkait</h2>
+      <ul class="related">
+        <li><a href="/cek-unfollowers-instagram-tanpa-login/">Cek unfollowers Instagram tanpa login</a></li>
+        <li><a href="/cara-download-data-instagram/">Cara download data Instagram JSON</a></li>
+        <li><a href="/instagram-unfollower-checker/">Instagram unfollower checker (English)</a></li>
+      </ul>
+
+      <a class="cta" href="/">Mulai cek unfollowers Instagram</a>
+    </main>
+  </body>
+</html>

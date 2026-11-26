@@ -129,6 +129,11 @@ const en = {
     "Find the followers_and_following folder and use the JSON files inside it.",
 
   footer: "Built and maintained by ghaniyyrahmans as a portfolio project.",
+  "footer.guides": "Related guides",
+  "footer.guide.noLogin": "Check without login",
+  "footer.guide.seeUnfollow": "See who unfollowed you",
+  "footer.guide.download": "Download JSON data",
+  "footer.guide.en": "Instagram unfollower checker",
 };
 
 export default en;
