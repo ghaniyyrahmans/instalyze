@@ -58,10 +58,10 @@ function buildSitemap() {
 
       return `  <url>
     <loc>${escapeXml(absoluteUrl(route.path))}</loc>
-${alternates ? `${alternates}\n` : ''}    <lastmod>${escapeXml(LASTMOD)}</lastmod>
+    <lastmod>${escapeXml(LASTMOD)}</lastmod>
     <changefreq>${escapeXml(route.changefreq)}</changefreq>
     <priority>${escapeXml(route.priority)}</priority>
-  </url>`;
+${alternates ? `${alternates}\n` : ''}  </url>`;
     })
     .join('\n');
 
