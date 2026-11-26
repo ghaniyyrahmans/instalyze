@@ -52,27 +52,30 @@ const routes = [
     image: OG_IMAGE,
     alternates: [
       { hreflang: 'id', path: '/cek-unfollowers-instagram-tanpa-login/' },
+      { hreflang: 'en', path: '/instagram-unfollower-checker-free-json-github/' },
       { hreflang: 'x-default', path: '/cek-unfollowers-instagram-tanpa-login/' },
     ],
   },
   {
-    path: '/cara-melihat-siapa-yang-unfollow-akun-ig/',
+    path: '/cara-melihat-siapa-yang-unfollow-akun-ig-kita/',
     changefreq: 'monthly',
     priority: '0.7',
     image: OG_IMAGE,
     alternates: [
-      { hreflang: 'id', path: '/cara-melihat-siapa-yang-unfollow-akun-ig/' },
-      { hreflang: 'x-default', path: '/cara-melihat-siapa-yang-unfollow-akun-ig/' },
+      { hreflang: 'id', path: '/cara-melihat-siapa-yang-unfollow-akun-ig-kita/' },
+      { hreflang: 'en', path: '/instagram-unfollower-checker-free-json-github/' },
+      { hreflang: 'x-default', path: '/cara-melihat-siapa-yang-unfollow-akun-ig-kita/' },
     ],
   },
   {
-    path: '/instagram-unfollower-checker/',
+    path: '/instagram-unfollower-checker-free-json-github/',
     changefreq: 'monthly',
     priority: '0.7',
     image: OG_IMAGE,
     alternates: [
-      { hreflang: 'en', path: '/instagram-unfollower-checker/' },
-      { hreflang: 'x-default', path: '/instagram-unfollower-checker/' },
+      { hreflang: 'en', path: '/instagram-unfollower-checker-free-json-github/' },
+      { hreflang: 'id', path: '/cek-unfollowers-instagram-tanpa-login/' },
+      { hreflang: 'x-default', path: '/instagram-unfollower-checker-free-json-github/' },
     ],
   },
 ];

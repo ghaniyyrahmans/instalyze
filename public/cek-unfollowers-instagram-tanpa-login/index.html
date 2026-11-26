@@ -3,253 +3,100 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cek Unfollowers Instagram Tanpa Login | instalyze</title>
-    <meta
-      name="description"
-      content="Cek unfollowers Instagram tanpa login dan tanpa install aplikasi. Upload file JSON atau ZIP export Instagram, diproses lokal di browser Anda."
-    />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0f766e" />
-    <link rel="icon" type="image/svg+xml" href="/logo/instalyze-lft.svg" />
     <link rel="canonical" href="https://instalyze.ghaniyyirrahmans.me/cek-unfollowers-instagram-tanpa-login/" />
     <link rel="alternate" hreflang="id" href="https://instalyze.ghaniyyirrahmans.me/cek-unfollowers-instagram-tanpa-login/" />
+    <link rel="alternate" hreflang="en" href="https://instalyze.ghaniyyirrahmans.me/instagram-unfollower-checker-free-json-github/" />
     <link rel="alternate" hreflang="x-default" href="https://instalyze.ghaniyyirrahmans.me/cek-unfollowers-instagram-tanpa-login/" />
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content="instalyze" />
-    <meta property="og:title" content="Cek Unfollowers Instagram Tanpa Login" />
-    <meta
-      property="og:description"
-      content="Cek siapa yang unfollow Instagram tanpa login. Upload JSON atau ZIP export dan proses di browser Anda."
-    />
+    <meta property="og:title" content="Cek Unfollowers Instagram Tanpa Login - Instalyze" />
+    <meta property="og:description" content="Cek siapa yang tidak follow back Instagram tanpa login dan tanpa upload data. File diproses di browser Anda, gratis dan aman." />
     <meta property="og:url" content="https://instalyze.ghaniyyirrahmans.me/cek-unfollowers-instagram-tanpa-login/" />
     <meta property="og:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Logo instalyze untuk cek unfollowers Instagram dari file JSON" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cek Unfollowers Instagram Tanpa Login" />
-    <meta
-      name="twitter:description"
-      content="Cek unfollowers Instagram tanpa login, tanpa install aplikasi, langsung dari file JSON atau ZIP."
-    />
+    <meta name="twitter:title" content="Cek Unfollowers Instagram Tanpa Login - Instalyze" />
+    <meta name="twitter:description" content="Cek siapa yang tidak follow back Instagram tanpa login dan tanpa upload data." />
     <meta name="twitter:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "HowTo",
-        "name": "Cek unfollowers Instagram tanpa login",
-        "description": "Cara melihat siapa yang unfollow Instagram tanpa login ke situs pihak ketiga, menggunakan file JSON atau ZIP export.",
-        "dateModified": "2026-11-26",
-        "totalTime": "PT10M",
-        "step": [
-          {
-            "@type": "HowToStep",
-            "name": "Unduh data Instagram",
-            "text": "Buka Accounts Center, pilih Your information and permissions, lalu Download your information."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Pilih Followers and following",
-            "text": "Pilih hanya Followers and following dengan format JSON, lalu submit request."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Ambil file dari ZIP",
-            "text": "Setelah ZIP tersedia, ekstrak atau langsung unggah ZIP tersebut ke instalyze."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Lihat hasil analisis",
-            "text": "instalyze membandingkan followers dan following di browser dan menampilkan akun yang tidak follow back."
-          }
-        ]
-      }
-    </script>
+    <title>Cek Unfollowers Instagram Tanpa Login - Instalyze</title>
     <style>
-      :root {
-        color-scheme: light;
-        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #192231;
-        background: #f4f6f8;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        background: #f4f6f8;
-      }
-
-      main {
-        width: min(46rem, calc(100% - 2rem));
-        margin: 0 auto;
-        padding: 2rem 0 3rem;
-      }
-
-      a {
-        color: #0f766e;
-        font-weight: 750;
-        touch-action: manipulation;
-      }
-
-      a:focus-visible {
-        outline: 3px solid #115e59;
-        outline-offset: 2px;
-      }
-
-      .back {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        min-height: 44px;
-        margin-bottom: 1.25rem;
-        text-decoration: none;
-      }
-
-      h1 {
-        margin: 0 0 1rem;
-        font-size: clamp(2rem, 1.35rem + 2vw, 3.25rem);
-        line-height: 1.05;
-        text-wrap: balance;
-      }
-
-      h2 {
-        margin-top: 2rem;
-        text-wrap: balance;
-      }
-
-      h3 {
-        margin: 1.5rem 0 0.5rem;
-        text-wrap: balance;
-      }
-
-      .updated {
-        margin-top: 2rem;
-        color: #667085;
-        font-size: 0.9rem;
-      }
-
-      p,
-      li {
-        color: #425064;
-        font-size: 1.05rem;
-        line-height: 1.7;
-      }
-
-      ol,
-      ul {
-        padding-left: 1.35rem;
-      }
-
-      .panel {
-        margin-top: 1.5rem;
-        border: 1px solid #d9e0e8;
-        border-radius: 0.5rem;
-        background: #ffffff;
-        padding: 1rem;
-      }
-
-      .related {
-        margin-top: 1rem;
-      }
-
-      .related li {
-        margin-bottom: 0.35rem;
-      }
-
-      .cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        margin-top: 1rem;
-        border-radius: 0.5rem;
-        background: #115e59;
-        color: #ffffff;
-        padding: 0 1rem;
-        text-decoration: none;
-      }
-
-      .cta:hover {
-        background: #0f766e;
-      }
+      :root { color-scheme: light; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #192231; background: #f4f6f8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f4f6f8; }
+      main { width: min(46rem, calc(100% - 2rem)); margin: 0 auto; padding: 2rem 0 3rem; }
+      a { color: #0f766e; font-weight: 750; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1 { margin: 0 0 1rem; font-size: clamp(2rem, 1.35rem + 2vw, 3.25rem); line-height: 1.05; }
+      h2 { margin-top: 2rem; margin-bottom: 1rem; font-size: 1.5rem; line-height: 1.2; }
+      p, li { color: #425064; font-size: 1.05rem; line-height: 1.7; margin: 0 0 1rem; }
+      .back { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-bottom: 1.25rem; text-decoration: none; }
+      .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 0.5rem; background: #115e59; color: #ffffff; padding: 0 1.5rem; font-weight: 800; margin-top: 1rem; }
+      .cta:hover { background: #0f766e; }
+      .panel { margin-top: 1.5rem; border: 1px solid #d9e0e8; border-radius: 0.5rem; background: #ffffff; padding: 1rem; }
+      .updated { margin-top: 2rem; color: #667085; font-size: 0.9rem; }
+      ol, ul { padding-left: 1.35rem; }
+      .faq { margin-top: 2rem; }
+      .faq h3 { margin: 1.5rem 0 0.5rem; font-size: 1.1rem; color: #192231; }
+      .faq p { color: #425064; line-height: 1.6; }
     </style>
   </head>
   <body>
     <main>
-      <a class="back" href="/"><img src="/logo/instalyze-lft.svg" alt="" width="44" height="24" style="object-fit: cover" />Kembali ke instalyze</a>
-      <h1>Cek Unfollowers Instagram Tanpa Login dan Tanpa Aplikasi</h1>
+      <a class="back" href="/"><span>←</span> Kembali ke Instalyze</a>
+      <h1>Cek Unfollowers Instagram Tanpa Login dan Tanpa Upload Data</h1>
       <p>
-        Anda bisa cek siapa yang unfollow Instagram tanpa login ke situs pihak ketiga. Unduh data Instagram Anda, lalu masukkan file JSON atau ZIP ke instalyze. Prosesnya berjalan di browser, jadi kata sandi tidak pernah dibutuhkan.
+        Ingin <strong>cek unfollowers Instagram tanpa login</strong> dan tanpa mengunggah data ke server manapun? <strong>Instalyze</strong> adalah alat gratis yang memungkinkan Anda mengetahui siapa yang tidak follow back akun Instagram Anda langsung dari file JSON export, semua diproses di dalam browser Anda.
+      </p>
+      <p>
+        Tidak perlu kata sandi Instagram, tidak perlu login, dan tidak ada data yang dikirim ke server. Cukup unduh data followers dan following dari Instagram, lalu unggah file JSON-nya di Instalyze untuk melihat akun yang tidak follow back, mutual followers, dan siapa yang belum Anda follow balik.
       </p>
 
       <section class="panel">
-        <h2>Kenapa tidak perlu login?</h2>
-        <p>
-          Banyak situs pengcek unfollowers meminta Anda masuk dengan akun Instagram. Itu berarti Anda memberi akses ke akun sendiri kepada pihak lain. instalyze tidak melakukan itu. Aplikasi hanya membaca file yang sudah Anda unduh dari Instagram, lalu membandingkan daftar followers dan following di perangkat Anda.
-        </p>
-      </section>
-
-      <section class="panel">
-        <h2>Cara cek unfollowers tanpa login</h2>
-        <ol>
-          <li>Buka <a href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noreferrer">Accounts Center</a>, lalu unduh data Instagram dalam format JSON.</li>
-          <li>Pilih hanya <strong>Followers and following</strong> agar file tidak terlalu besar.</li>
-          <li>Unggah ZIP export atau file <strong>followers_1.json</strong> dan <strong>following.json</strong> ke instalyze. Tidak perlu ekstrak ZIP.</li>
-          <li>Lihat hasil pada tab <strong>Tidak Follow Back</strong>, <strong>Belum Anda Follow</strong>, dan <strong>Mutual</strong>.</li>
-        </ol>
-        <p>
-          Panduan lengkapnya ada di <a href="/cara-download-data-instagram/">cara download data Instagram JSON</a>.
-        </p>
-      </section>
-
-      <section class="panel">
-        <h2>Apa yang bisa Anda lihat?</h2>
+        <h2>Kenapa Cek Unfollowers Instagram Tanpa Login?</h2>
         <ul>
-          <li>Akun yang Anda ikuti tetapi tidak mengikuti balik.</li>
-          <li>Akun yang mengikuti Anda tetapi belum Anda ikuti balik.</li>
-          <li>Akun yang saling mengikuti dengan Anda.</li>
+          <li><strong>Aman dan privasi:</strong> File JSON Anda diproses sepenuhnya di browser, tidak pernah dikirim ke server.</li>
+          <li><strong>Tidak perlu login:</strong> Tanpa kata sandi Instagram, tanpa akses ke akun Anda.</li>
+          <li><strong>Gratis:</strong> Instalyze gratis digunakan, tanpa langganan atau biaya tersembunyi.</li>
+          <li><strong>Hasil cepat:</strong> Unggah ZIP atau file JSON, lalu lihat hasil analisis dalam hitungan detik.</li>
         </ul>
-        <p>
-          Hasil bisa disalin ke clipboard atau diunduh sebagai CSV. File tidak dikirim ke server dan tidak disimpan aplikasi.
-        </p>
       </section>
 
-      <p class="updated">Terakhir diperbarui: 26 November 2026</p>
+      <h2>Cara Cek Unfollowers Instagram Tanpa Login</h2>
+      <ol>
+        <li>Buka Instagram dan masuk ke <strong>Settings and privacy</strong> &gt; <strong>Accounts Center</strong> &gt; <strong>Your information and permissions</strong>.</li>
+        <li>Pilih <strong>Download your information</strong>, lalu buat permintaan download untuk <strong>Followers and following</strong> dalam format <strong>JSON</strong>.</li>
+        <li>Unduh file ZIP yang dihasilkan dan ekstrak, cari folder <strong>followers_and_following</strong>.</li>
+        <li>Buka <a href="/">Instalyze</a>, lalu unggah file <strong>followers_1.json</strong> dan <strong>following.json</strong> (atau unggah ZIP-nya langsung).</li>
+        <li>Lihat hasil di tab <strong>Tidak Follow Back</strong>, <strong>Belum Anda Follow</strong>, dan <strong>Mutual</strong>.</li>
+      </ol>
 
-      <h2>Pertanyaan yang sering ditanyakan</h2>
-
-      <h3>Apakah cek unfollowers tanpa login aman?</h3>
-      <p>
-        Aman karena Anda tidak pernah memasukkan kata sandi atau menghubungkan akun. File dibaca di browser Anda dan tidak dikirim ke server. Tutup tab browser kapan saja untuk menghentikan proses.
-      </p>
-
-      <h3>Apakah layanan ini gratis?</h3>
-      <p>
-        Ya. instalyze bisa dipakai tanpa biaya dan tanpa akun. Tidak ada paket berbayar, tidak ada masa percobaan, dan tidak ada batas jumlah akun yang bisa dianalisis dalam satu file.
-      </p>
-
-      <h3>Bisakah dipakai di ponsel?</h3>
-      <p>
-        Bisa. Halamannya responsif dan area upload menerima file dari penyimpanan ponsel. Anda tetap perlu mengunduh data Instagram terlebih dahulu, karena browser tidak bisa membaca akun Anda langsung.
-      </p>
-
-      <h3>Apakah perlu install aplikasi atau ekstensi?</h3>
-      <p>
-        Tidak. Buka halaman instalyze di browser, pilih file JSON atau ZIP, lalu lihat hasilnya. Tidak ada instalasi, tidak ada ekstensi browser, dan tidak ada perangkat lunak yang dijalankan di komputer Anda.
-      </p>
-
-      <h2>Panduan terkait</h2>
-      <ul class="related">
-        <li><a href="/cara-melihat-siapa-yang-unfollow-akun-ig/">Cara melihat siapa yang unfollow akun IG kamu</a></li>
-        <li><a href="/cara-download-data-instagram/">Cara download data Instagram JSON</a></li>
-        <li><a href="/instagram-unfollower-checker/">Instagram unfollower checker (English)</a></li>
+      <h2>Apa yang Anda Dapatkan?</h2>
+      <ul>
+        <li><strong>Tidak follow back:</strong> Akun yang Anda ikuti tetapi tidak mengikuti Anda balik.</li>
+        <li><strong>Belum Anda follow:</strong> Akun yang mengikuti Anda tetapi belum Anda ikuti balik.</li>
+        <li><strong>Mutual followers:</strong> Akun yang saling mengikuti satu sama lain dengan Anda.</li>
+        <li><strong>Skor follow back rate:</strong> Persentase akun yang mengikuti Anda balik dari total following.</li>
       </ul>
 
-      <a class="cta" href="/">Mulai cek unfollowers Instagram</a>
+      <a class="cta" href="/">Mulai Cek Unfollowers Instagram Sekarang</a>
+
+      <div class="faq">
+        <h2>Pertanyaan yang Sering Ditanyakan</h2>
+        <h3>Apakah saya perlu login ke Instagram untuk menggunakan Instalyze?</h3>
+        <p>Tidak. Instalyze tidak meminta kata sandi Instagram Anda dan tidak memerlukan login. Anda hanya perlu mengunggah file JSON yang sudah Anda unduh sendiri dari Instagram.</p>
+        <h3>Apakah data Instagram saya aman?</h3>
+        <p>Aman. Semua file diproses di browser Anda secara lokal. File tidak dikirim ke server, tidak disimpan, dan tidak dibagikan kepada siapapun.</p>
+        <h3>Bisakah saya cek unfollowers Instagram gratis?</h3>
+        <p>Ya. Instalyze sepenuhnya gratis digunakan tanpa batasan jumlah akun atau langganan berbayar.</p>
+        <h3>Format file apa yang didukung?</h3>
+        <p>Instalyze mendukung file ZIP export lengkap dari Instagram maupun file JSON terpisah (<code>followers_1.json</code>, <code>followers_2.json</code>, dan <code>following.json</code>).</p>
+      </div>
+
+      <p class="updated">Terakhir diperbarui: 26 November 2026</p>
     </main>
   </body>
 </html>
