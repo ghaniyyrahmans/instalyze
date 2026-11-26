@@ -1,6 +1,6 @@
 # Rencana i18n: dua bahasa (EN default, ID otomatis)
 
-Status: **direncanakan, belum diimplementasikan**. Dibuat 2026-11-25.
+Status: **Pola B diimplementasikan** pada 2026-11-26. `?lang=` + `localStorage` + `navigator.languages`, dictionary di `src/i18n/`, switcher ID/EN di header, `<html lang>` dan title/meta mengikuti locale aktif. Detail SEO dua locale via path (`/id/`, `/en/`) tetap terbuka.
 
 ## Tujuan
 - Bahasa Inggris sebagai default.

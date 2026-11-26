@@ -1,5 +1,5 @@
 {
-  "name": "@ghanirahmans/instalyze",
+  "name": "@ghaniyyrahmans/instalyze",
   "version": "2.0.0",
   "description": "Analyze Instagram followers and following data with a React UI or Node.js CLI.",
   "main": "index.js",
@@ -22,9 +22,10 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "fflate": "^0.8.3",
+    "lucide-react": "^0.468.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "lucide-react": "^0.468.0"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.1.1",

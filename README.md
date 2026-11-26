@@ -8,7 +8,8 @@ Untuk versi publik/deploy, data JSON dipilih langsung oleh user melalui file pic
 
 ## Fitur
 
-- **Upload interaktif** untuk `followers_1.json` dan `following.json` via file picker maupun drag & drop.
+- **Satu area upload** untuk ZIP export maupun file JSON. Jenis file dikenali otomatis: ZIP di-unzip di browser dan file `followers_*.json` serta `following.json` dicari secara rekursif, sedangkan file JSON langsung dipetakan ke sumber followers atau following.
+- **Upload interaktif** untuk `followers_1.json` dan `following.json` via file picker maupun drag & drop. Beberapa file followers bisa dipilih sekaligus dan akan digabung.
 - **Ringkasan jumlah akun** untuk followers, following, mutual, dan tidak follow back.
 - **Skor Follow back rate**, yaitu persentase akun mutual dari total following.
 - **Tab hasil** untuk berpindah kategori analisis: Tidak Follow Back, Belum Anda Follow, dan Mutual.
@@ -18,8 +19,9 @@ Untuk versi publik/deploy, data JSON dipilih langsung oleh user melalui file pic
 - **Export CSV** untuk daftar yang sedang tampil (nama file mengikuti tab aktif, misalnya `notFollowingBack.csv`).
 - **Link ke profil Instagram** pada setiap username hasil analisa.
 - **Tombol Reset** untuk mengosongkan seluruh data yang sudah dimuat.
+- **Switcher bahasa ID/EN** di header. Pilihan tersimpan di URL (`?lang=`) dan `localStorage`, dengan deteksi awal dari `navigator.languages`.
 - **Panduan in-app "Cara dapat JSON"** berupa modal berisi langkah download data, plus link ke halaman panduan `/cara-download-data-instagram/`.
-- **Baca dari folder data saat local dev** melalui tombol **Muat data**. Tombol ini tidak muncul di production build.
+- **Baca otomatis dari folder `data/` saat local dev**: cukup letakkan ZIP atau file JSON di folder tersebut, lalu buka aplikasi. Tidak ada tombol, dan tidak ikut di production build.
 - **Mode CLI tetap tersedia** melalui `npm run cli` atau `node index.js`.
 
 ## Tech Stack
@@ -27,6 +29,7 @@ Untuk versi publik/deploy, data JSON dipilih langsung oleh user melalui file pic
 - **React 19** dan **React DOM 19** untuk UI.
 - **Vite 7** sebagai bundler dan dev server.
 - **lucide-react** untuk ikon.
+- **fflate** untuk membaca ZIP sepenuhnya di browser.
 - **@vitejs/plugin-react** untuk dukungan JSX dan fast refresh saat development.
 - Tanpa backend: aplikasi berjalan sepenuhnya di sisi client dan dibuild sebagai static site.
 
@@ -50,19 +53,23 @@ Untuk versi publik/deploy, data JSON dipilih langsung oleh user melalui file pic
 9. Pilih format **JSON**.
 10. Submit request dan tunggu file dari Instagram tersedia.
 
-Setelah file ZIP diunduh, ekstrak lalu cari folder `followers_and_following`. Di dalamnya biasanya ada `followers_1.json` dan `following.json`.
+Setelah file ZIP diunduh, Anda bisa langsung mengunggahnya di aplikasi. Aplikasi mencari folder `followers_and_following` dan file JSON di dalamnya tanpa perlu ekstrak manual. Jika ingin upload manual, ekstrak ZIP lalu cari folder tersebut. Di dalamnya biasanya ada `followers_1.json` dan `following.json`, dan kadang `followers_2.json` untuk akun dengan follower banyak.
 
 ## Menyiapkan Folder Data
 
-Simpan file Instagram di folder `data/`:
+Simpan file Instagram di folder `data/`. Boleh ZIP export utuh atau file JSON yang sudah diekstrak:
 
 ```text
 data
-├── followers_1.json
+├── instagram-export.zip      # salah satu: ZIP, atau
+├── followers_1.json          # pasangan JSON
+├── followers_2.json          # boleh lebih dari satu file followers
 └── following.json
 ```
 
-File `.json` di folder `data/` sudah di-ignore oleh Git agar data pribadi tidak ikut commit.
+Saat `npm run dev`, aplikasi membaca isi folder ini otomatis saat halaman dibuka. ZIP diproses lebih dulu kalau keduanya ada. Jika folder kosong, tidak ada pesan error. Saat sudah ada data dari folder ini, upload manual tidak menimpanya.
+
+File `.zip` dan `.json` di folder `data/` sudah di-ignore oleh Git agar data pribadi tidak ikut commit.
 
 ## Menjalankan UI React
 
@@ -81,14 +88,14 @@ http://localhost:5173
 
 Karena dev server berjalan dengan `--host 0.0.0.0`, aplikasi juga bisa dibuka melalui IP address perangkat ini dari device lain dalam satu jaringan lokal.
 
-Di halaman aplikasi saat local dev:
+Saat local dev dengan file di folder `data/`:
 
-1. Klik **Muat data** pada section "Folder data local dev" untuk membaca `data/followers_1.json` dan `data/following.json`.
-2. Jika tidak memakai folder `data/`, pilih file manual pada panel **Followers** dan **Following**.
+1. Letakkan ZIP atau file JSON di folder `data/`, lalu buka aplikasi. Data terbaca otomatis tanpa tombol.
+2. Untuk data lain, gunakan satu area upload di halaman (ZIP atau JSON). Data yang sudah terbaca tidak ditimpa oleh auto-load.
 3. Lihat hasil pada tab **Tidak Follow Back**, **Belum Anda Follow**, dan **Mutual**.
 4. Gunakan pencarian, tombol urutkan, copy, atau download CSV sesuai kebutuhan.
 
-Saat aplikasi sudah dideploy, user cukup memilih file manual pada panel **Followers** dan **Following**. File diproses di browser user dan tidak diupload ke server.
+Saat aplikasi sudah dideploy, user cukup memilih ZIP export atau file JSON pada satu area upload. File diproses di browser user dan tidak diupload ke server.
 
 ## Build dan Deploy
 
@@ -129,9 +136,15 @@ instalyze
 ├── scripts/
 │   └── generate-sitemap.cjs           # generator sitemap + robots
 ├── src/
-│   ├── App.css
-│   ├── App.jsx
-│   └── main.jsx
+│   ├── App.css                        # token warna, layout, state, breakpoint
+│   ├── App.jsx                        # komposisi halaman
+│   ├── main.jsx
+│   ├── config.js                      # konfigurasi tab, tipe file, tautan
+│   ├── components/                    # UploadSection, ResultsPanel, dll.
+│   ├── hooks/
+│   │   └── useInstagramData.js        # state upload, parsing, reset, copy
+│   ├── i18n/                          # dictionary ID/EN + hook locale
+│   └── lib/                           # parsing Instagram, ZIP, CSV
 ├── index.html                         # entry HTML + meta SEO
 ├── index.js                           # mode CLI
 ├── vite.config.mjs                    # config Vite + middleware /data untuk dev
@@ -186,7 +199,7 @@ UI React memproses file JSON di browser menggunakan `FileReader`. File user tida
 
 Aplikasi ini tidak memiliki API upload. Selama tidak ditambahkan backend baru yang menerima file, data user tetap berada di device/browser mereka.
 
-Folder `data/` hanya dibaca lewat middleware dev server Vite saat mode development, dan tombolnya tidak ikut di-build ke production. File Instagram pribadi tidak perlu dan sebaiknya tidak ikut dideploy.
+Folder `data/` hanya dibaca lewat middleware dev server Vite saat mode development. Tidak ada tombol/UI untuk fitur ini dan tidak ikut di-build ke production. File Instagram pribadi tidak perlu dan sebaiknya tidak ikut dideploy.
 
 ## Batasan & Catatan: Validitas Profil dalam File JSON
 
@@ -223,7 +236,7 @@ Karena itu, aplikasi **hanya menampilkan link profil apa adanya** dari `instagra
 
 ## Credit
 
-Program ini dibuat dan dikembangkan oleh **ghanirahmans** untuk sebagai portofolio.
+Program ini dibuat dan dikembangkan oleh **ghaniyyrahmans** untuk sebagai portofolio.
 
 ## License
 

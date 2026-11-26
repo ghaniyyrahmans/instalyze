@@ -15,7 +15,25 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0f766e" />
     <meta name="application-name" content="instalyze" />
+    <link rel="icon" type="image/svg+xml" href="/logo/instalyze-lft.svg" />
     <link rel="canonical" href="https://instalyze.ghaniyyirrahmans.me/" />
+    <script>
+      (function () {
+        try {
+          var urlLang = new URLSearchParams(location.search).get("lang");
+          var saved = localStorage.getItem("instalyze.locale");
+          var detected = (navigator.languages || [navigator.language]).some(function (language) {
+            return /^id\b/i.test(language);
+          }) ? "id" : "en";
+          var chosen = urlLang === "id" || urlLang === "en"
+            ? urlLang
+            : saved === "id" || saved === "en" ? saved : detected;
+          document.documentElement.lang = chosen;
+        } catch (error) {
+          document.documentElement.lang = "id";
+        }
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:site_name" content="instalyze" />

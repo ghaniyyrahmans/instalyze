@@ -2,5 +2,6 @@ followers_1.json
 following.json
 connections/
 data/*.json
+data/*.zip
 node_modules/
 dist/

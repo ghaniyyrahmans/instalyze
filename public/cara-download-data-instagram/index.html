@@ -10,6 +10,7 @@
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" type="image/svg+xml" href="/logo/instalyze-lft.svg" />
     <link rel="canonical" href="https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/" />
     <link rel="alternate" hreflang="id" href="https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/" />
     <link rel="alternate" hreflang="en" href="https://instalyze.ghaniyyirrahmans.me/how-to-download-instagram-data/" />
@@ -40,12 +41,12 @@
           {
             "@type": "HowToStep",
             "name": "Buka Settings and privacy",
-            "text": "Masuk ke Instagram, lalu buka Settings and privacy."
+            "text": "Masuk ke Instagram, lalu buka Settings and privacy. Alternatif: buka https://accountscenter.instagram.com/info_and_permissions/dyi/ langsung."
           },
           {
             "@type": "HowToStep",
-            "name": "Buka Accounts Center",
-            "text": "Pilih Accounts Center, lalu buka Your information and permissions."
+            "name": "Pilih akun Instagram",
+            "text": "Pilih Accounts Center, lalu pilih akun Instagram yang ingin dicek."
           },
           {
             "@type": "HowToStep",
@@ -78,7 +79,7 @@
     <style>
       :root {
         color-scheme: light;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         color: #192231;
         background: #f4f6f8;
       }
@@ -89,7 +90,7 @@
 
       body {
         margin: 0;
-        background: linear-gradient(90deg, rgba(15, 118, 110, 0.08), transparent 24rem), #f4f6f8;
+        background: #f4f6f8;
       }
 
       main {
@@ -101,11 +102,20 @@
       a {
         color: #0f766e;
         font-weight: 750;
+        touch-action: manipulation;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #115e59;
+        outline-offset: 2px;
       }
 
       .back {
         display: inline-flex;
-        margin-bottom: 1.5rem;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 44px;
+        margin-bottom: 1.25rem;
         text-decoration: none;
       }
 
@@ -113,10 +123,12 @@
         margin: 0 0 1rem;
         font-size: clamp(2rem, 1.35rem + 2vw, 3.25rem);
         line-height: 1.05;
+        text-wrap: balance;
       }
 
       h2 {
         margin-top: 2rem;
+        text-wrap: balance;
       }
 
       p,
@@ -141,23 +153,29 @@
 
       .cta {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
         margin-top: 1rem;
         border-radius: 0.5rem;
         background: #115e59;
         color: #ffffff;
-        padding: 0.85rem 1rem;
+        padding: 0 1rem;
         text-decoration: none;
+      }
+
+      .cta:hover {
+        background: #0f766e;
       }
     </style>
   </head>
   <body>
     <main>
-      <a class="back" href="/">Kembali ke instalyze</a>
+      <a class="back" href="/"><img src="/logo/instalyze-lft.svg" alt="" width="44" height="24" style="object-fit: cover" />Kembali ke instalyze</a>
       <h1>Cara Download Data Instagram JSON untuk Cek Unfollowers</h1>
       <p>
         Untuk cek siapa yang tidak follow back Instagram, Anda perlu mengambil data resmi dari Instagram dalam format JSON. File yang dibutuhkan adalah <strong>followers_1.json</strong> dan <strong>following.json</strong>.
       </p>
-
       <section class="panel">
         <h2>Langkah download data Instagram</h2>
         <ol>
@@ -174,6 +192,10 @@
           <li>Gunakan file <strong>followers_1.json</strong> dan <strong>following.json</strong> di instalyze.</li>
         </ol>
       </section>
+
+      <p>
+        <strong>Atau,</strong> buka langsung <a href="https://accountscenter.instagram.com/info_and_permissions/dyi/" target="_blank" rel="noreferrer">Accounts Center</a>, lalu pilih informasi akun yang mau di export.
+      </p>
 
       <h2>Kenapa harus format JSON?</h2>
       <p>
