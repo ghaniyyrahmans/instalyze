@@ -1,0 +1,32 @@
+# instalyze
+
+> Privacy-first Instagram followers analyzer. Upload an Instagram data export ZIP or JSON files in the browser to see who does not follow you back, who you do not follow back, and mutual followers. Files are processed locally and never uploaded to a server.
+
+Last updated: 2026-11-26
+
+## Key facts
+
+- Runs entirely in the browser. No login, no account, no server upload.
+- Accepts a full Instagram export ZIP or the JSON files `followers_*.json` and `following.json`.
+- ZIP files are opened in the browser and searched recursively, including the `followers_and_following` folder.
+- Multiple followers files are merged and deduplicated before analysis.
+- Results can be copied to the clipboard or downloaded as CSV.
+- Available in Indonesian (default) and English.
+- Free to use. Source code is public on GitHub.
+
+## Pages
+
+- App: https://instalyze.ghaniyyirrahmans.me/
+- Indonesian guide: https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/
+- English guide: https://instalyze.ghaniyyirrahmans.me/how-to-download-instagram-data/
+
+## Common questions
+
+- Is my data uploaded? No. Files stay on your device and are read in the browser.
+- Do I need my Instagram password? No. Only the JSON files you already downloaded are used.
+- Can I upload the ZIP without extracting it? Yes. The app finds the required JSON files inside the ZIP.
+- What if followers are split into several files? Select all followers files at once; instalyze merges them.
+
+## Source
+
+- GitHub: https://github.com/ghaniyyrahmans/instalyze

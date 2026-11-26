@@ -16,11 +16,21 @@ const routes = [
     path: '/cara-download-data-instagram/',
     changefreq: 'monthly',
     priority: '0.8',
+    alternates: [
+      { hreflang: 'id', path: '/cara-download-data-instagram/' },
+      { hreflang: 'en', path: '/how-to-download-instagram-data/' },
+      { hreflang: 'x-default', path: '/cara-download-data-instagram/' },
+    ],
   },
   {
     path: '/how-to-download-instagram-data/',
     changefreq: 'monthly',
     priority: '0.8',
+    alternates: [
+      { hreflang: 'id', path: '/cara-download-data-instagram/' },
+      { hreflang: 'en', path: '/how-to-download-instagram-data/' },
+      { hreflang: 'x-default', path: '/cara-download-data-instagram/' },
+    ],
   },
 ];
 
@@ -39,18 +49,24 @@ function absoluteUrl(routePath) {
 
 function buildSitemap() {
   const urls = routes
-    .map(
-      (route) => `  <url>
+    .map((route) => {
+      const alternates = (route.alternates ?? [])
+        .map(
+          (alternate) => `    <xhtml:link rel="alternate" hreflang="${escapeXml(alternate.hreflang)}" href="${escapeXml(absoluteUrl(alternate.path))}" />`,
+        )
+        .join('\n');
+
+      return `  <url>
     <loc>${escapeXml(absoluteUrl(route.path))}</loc>
-    <lastmod>${escapeXml(LASTMOD)}</lastmod>
+${alternates ? `${alternates}\n` : ''}    <lastmod>${escapeXml(LASTMOD)}</lastmod>
     <changefreq>${escapeXml(route.changefreq)}</changefreq>
     <priority>${escapeXml(route.priority)}</priority>
-  </url>`,
-    )
+  </url>`;
+    })
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;

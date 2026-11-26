@@ -6,7 +6,7 @@
     <title>Cara Download Data Instagram JSON untuk Cek Unfollowers</title>
     <meta
       name="description"
-      content="Panduan cara download data Instagram format JSON untuk mendapatkan followers_1.json dan following.json, lalu cek unfollowers dan mutual followers dengan instalyze."
+      content="Panduan download data Instagram format JSON: followers_1.json dan following.json, lalu cek unfollowers dan mutual followers dengan instalyze."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0f766e" />
@@ -24,54 +24,80 @@
       content="Ikuti langkah download data Instagram format JSON untuk menemukan file followers_1.json dan following.json."
     />
     <meta property="og:url" content="https://instalyze.ghaniyyirrahmans.me/cara-download-data-instagram/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo instalyze untuk cek unfollowers Instagram dari file JSON" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cara Download Data Instagram JSON" />
     <meta
       name="twitter:description"
       content="Panduan mengambil followers_1.json dan following.json dari Instagram untuk cek unfollowers."
     />
+    <meta name="twitter:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": "Cara download data Instagram JSON untuk cek unfollowers",
         "description": "Panduan mendapatkan file followers_1.json dan following.json dari export Instagram.",
+        "dateModified": "2026-11-26",
         "totalTime": "PT10M",
         "step": [
           {
             "@type": "HowToStep",
             "name": "Buka Settings and privacy",
-            "text": "Masuk ke Instagram, lalu buka Settings and privacy. Alternatif: buka https://accountscenter.instagram.com/info_and_permissions/dyi/ langsung."
+            "text": "Buka Instagram, lalu masuk ke Settings and privacy. Alternatif: buka langsung https://accountscenter.instagram.com/info_and_permissions/dyi/."
           },
           {
             "@type": "HowToStep",
-            "name": "Pilih akun Instagram",
-            "text": "Pilih Accounts Center, lalu pilih akun Instagram yang ingin dicek."
+            "name": "Pilih Accounts Center",
+            "text": "Pilih Accounts Center di aplikasi Instagram."
           },
           {
             "@type": "HowToStep",
-            "name": "Download your information",
-            "text": "Pilih Download your information dan buat request download untuk akun Instagram."
+            "name": "Buka Your information and permissions",
+            "text": "Buka Your information and permissions pada halaman Accounts Center."
           },
           {
             "@type": "HowToStep",
-            "name": "Pilih Followers and following",
-            "text": "Pilih Select types of information, lalu centang Followers and following saja."
+            "name": "Pilih Download your information",
+            "text": "Pilih Download your information untuk memulai request download data."
           },
           {
             "@type": "HowToStep",
-            "name": "Gunakan format JSON",
-            "text": "Pastikan format data adalah JSON, bukan HTML."
+            "name": "Buat permintaan download data baru",
+            "text": "Buat request download untuk akun Instagram yang ingin dicek."
           },
           {
             "@type": "HowToStep",
-            "name": "Ekstrak file ZIP",
-            "text": "Setelah file siap, download dan ekstrak ZIP dari Instagram."
+            "name": "Pilih Select types of information",
+            "text": "Pilih Select types of information untuk menentukan data yang diunduh."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Centang Followers and following",
+            "text": "Centang hanya Followers and following agar file yang diunduh tidak besar."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Pilih format JSON",
+            "text": "Pilih format JSON, bukan HTML, lalu submit request dan tunggu sampai file tersedia."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Download dan ekstrak ZIP",
+            "text": "Setelah ZIP siap, download dan ekstrak file tersebut di perangkat Anda."
           },
           {
             "@type": "HowToStep",
             "name": "Cari folder followers_and_following",
-            "text": "Ambil followers_1.json dan following.json dari folder followers_and_following."
+            "text": "Buka folder followers_and_following di hasil ekstrak ZIP."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Gunakan file JSON di instalyze",
+            "text": "Gunakan file followers_1.json dan following.json di instalyze, atau unggah ZIP-nya langsung."
           }
         ]
       }
@@ -129,6 +155,17 @@
       h2 {
         margin-top: 2rem;
         text-wrap: balance;
+      }
+
+      h3 {
+        margin: 1.5rem 0 0.5rem;
+        text-wrap: balance;
+      }
+
+      .updated {
+        margin-top: 2rem;
+        color: #667085;
+        font-size: 0.9rem;
       }
 
       p,
@@ -202,9 +239,33 @@
         Format JSON lebih mudah dibaca aplikasi analyzer. Dengan file JSON, instalyze bisa membandingkan followers dan following untuk menampilkan akun yang tidak follow back, akun yang belum Anda follow balik, dan mutual followers.
       </p>
 
-      <h2>Apakah data aman?</h2>
+      <p class="updated">Terakhir diperbarui: 26 November 2026</p>
+
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+
+      <h3>Apakah data Instagram saya aman?</h3>
       <p>
-        instalyze memproses file di browser. File JSON yang Anda pilih tidak diupload ke server, sehingga data followers dan following tetap berada di perangkat Anda.
+        Aman. instalyze memproses file di browser Anda. File tidak dikirim ke server, tidak disimpan aplikasi, dan tidak dibagikan. Tutup tab browser kapan saja untuk menghentikan proses.
+      </p>
+
+      <h3>Bisakah mengunggah ZIP tanpa diekstrak?</h3>
+      <p>
+        Bisa. Unggah ZIP export Instagram langsung ke area upload. Aplikasi membuka ZIP di browser dan mencari file followers_*.json serta following.json secara otomatis, termasuk di folder followers_and_following.
+      </p>
+
+      <h3>Bagaimana jika followers terbagi beberapa file?</h3>
+      <p>
+        Akun dengan banyak follower biasanya memiliki followers_1.json, followers_2.json, dan seterusnya. Pilih semua file itu sekaligus. instalyze menggabungkan username dan menghapus duplikat sebelum analisis.
+      </p>
+
+      <h3>Apakah hasil bisa disalin atau diunduh?</h3>
+      <p>
+        Bisa. Setiap tab hasil memiliki tombol Salin hasil dan Download CSV. Nama file CSV mengikuti tab aktif, misalnya notFollowingBack.csv untuk daftar akun yang tidak follow back.
+      </p>
+
+      <h3>Apakah perlu kata sandi Instagram?</h3>
+      <p>
+        Tidak. Aplikasi hanya membaca file JSON yang sudah Anda unduh dari Instagram. Tidak ada kolom login, dan kata sandi tidak pernah diminta atau disimpan.
       </p>
 
       <h2>English guide</h2>

@@ -6,7 +6,7 @@
     <title>How to Download Instagram Data JSON to Check Unfollowers</title>
     <meta
       name="description"
-      content="Learn how to download Instagram data in JSON format, find followers_1.json and following.json, and check Instagram unfollowers and mutual followers with instalyze."
+      content="Download Instagram data in JSON format: followers_1.json and following.json, then check unfollowers and mutual followers with instalyze."
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0f766e" />
@@ -24,18 +24,24 @@
       content="Download Instagram followers and following data in JSON format, then check unfollowers and mutual followers locally."
     />
     <meta property="og:url" content="https://instalyze.ghaniyyirrahmans.me/how-to-download-instagram-data/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="instalyze logo for checking Instagram unfollowers from JSON files" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to Download Instagram Data JSON" />
     <meta
       name="twitter:description"
       content="Find followers_1.json and following.json from Instagram's data export to check unfollowers."
     />
+    <meta name="twitter:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": "How to download Instagram data JSON to check unfollowers",
         "description": "A guide to get followers_1.json and following.json from Instagram's data export.",
+        "dateModified": "2026-11-26",
         "totalTime": "PT10M",
         "step": [
           {
@@ -46,32 +52,52 @@
           {
             "@type": "HowToStep",
             "name": "Select Accounts Center",
-            "text": "Select Accounts Center, then choose the account information you want to export."
+            "text": "Select Accounts Center in the Instagram app."
           },
           {
             "@type": "HowToStep",
-            "name": "Download your information",
-            "text": "Choose Download your information and create a download request for your Instagram account."
+            "name": "Open Your information and permissions",
+            "text": "Open Your information and permissions on the Accounts Center page."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Choose Download your information",
+            "text": "Choose Download your information to start a data request."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Create a new download request",
+            "text": "Create a download request for the Instagram account you want to check."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Choose Select types of information",
+            "text": "Choose Select types of information to decide what data to download."
           },
           {
             "@type": "HowToStep",
             "name": "Select Followers and following",
-            "text": "Choose Select types of information, then select Followers and following."
+            "text": "Select Followers and following only, so the export stays small."
           },
           {
             "@type": "HowToStep",
-            "name": "Use JSON format",
-            "text": "Make sure the data format is JSON, not HTML."
+            "name": "Choose JSON format",
+            "text": "Choose JSON, not HTML, then submit the request and wait for the file."
           },
           {
             "@type": "HowToStep",
-            "name": "Extract the ZIP file",
-            "text": "When the export is ready, download and extract the ZIP file from Instagram."
+            "name": "Download and extract the ZIP",
+            "text": "When the ZIP is ready, download it and extract it on your device."
           },
           {
             "@type": "HowToStep",
-            "name": "Find followers_and_following",
-            "text": "Open the followers_and_following folder and use followers_1.json and following.json."
+            "name": "Find the followers_and_following folder",
+            "text": "Open the followers_and_following folder in the extracted ZIP."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Use the JSON files in instalyze",
+            "text": "Use followers_1.json and following.json in instalyze, or upload the ZIP directly."
           }
         ]
       }
@@ -129,6 +155,17 @@
       h2 {
         margin-top: 2rem;
         text-wrap: balance;
+      }
+
+      h3 {
+        margin: 1.5rem 0 0.5rem;
+        text-wrap: balance;
+      }
+
+      .updated {
+        margin-top: 2rem;
+        color: #667085;
+        font-size: 0.9rem;
       }
 
       p,
@@ -203,9 +240,33 @@
         JSON is easier for analyzer apps to read. With the JSON files, instalyze can compare followers and following to show Instagram unfollowers, people you do not follow back, and mutual followers.
       </p>
 
-      <h2>Is it private?</h2>
+      <p class="updated">Last updated: November 26, 2026</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Is my Instagram data safe?</h3>
       <p>
-        instalyze processes selected files locally in your browser. Your Instagram JSON files are not uploaded to a server, so your followers and following data stay on your device.
+        Yes. instalyze processes files in your browser. Files are not sent to a server, stored by the app, or shared. Close the browser tab at any time to stop the process.
+      </p>
+
+      <h3>Can I upload the ZIP without extracting it?</h3>
+      <p>
+        Yes. Upload the Instagram export ZIP directly to the upload area. The app opens the ZIP in your browser and finds followers_*.json and following.json automatically, including inside followers_and_following.
+      </p>
+
+      <h3>What if followers are split across several files?</h3>
+      <p>
+        Accounts with many followers often have followers_1.json, followers_2.json, and so on. Select all of them at once. instalyze merges the usernames and removes duplicates before analysis.
+      </p>
+
+      <h3>Can I copy or download the results?</h3>
+      <p>
+        Yes. Every result tab has a Copy results button and a Download CSV button. The CSV filename follows the active tab, such as notFollowingBack.csv for accounts that do not follow you back.
+      </p>
+
+      <h3>Do I need my Instagram password?</h3>
+      <p>
+        No. The app only reads JSON files you already downloaded from Instagram. There is no login field, and passwords are never requested or stored.
       </p>
 
       <h2>Panduan bahasa Indonesia</h2>

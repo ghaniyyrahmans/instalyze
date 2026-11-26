@@ -20,12 +20,7 @@ function resolveLocale() {
     // Storage can be unavailable in private browsing.
   }
 
-  const languages = navigator.languages ?? [navigator.language ?? "en"];
-  const detected = languages.some((language) => /^id\b/i.test(language))
-    ? "id"
-    : "en";
-
-  return detected;
+  return "id";
 }
 
 function translate(locale, key, vars = {}) {

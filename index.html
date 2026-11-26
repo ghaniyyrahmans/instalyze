@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Cek siapa yang tidak follow back Instagram, mutual followers, followers, dan following dari file JSON. Find Instagram unfollowers and mutuals locally in your browser."
-    />
-    <meta
-      name="keywords"
-      content="instagram analyzer, instagram followers, instagram following, tidak follow back, mutual followers, instalyze, instagram unfollowers, who unfollowed me, who doesn't follow me back, followers checker, following checker"
+      content="Cek siapa yang tidak follow back Instagram dan temukan mutual followers dari export JSON. Diproses di browser tanpa upload data."
     />
     <meta name="author" content="Ghaniyyir Rahman S" />
     <meta name="robots" content="index, follow" />
@@ -22,12 +18,9 @@
         try {
           var urlLang = new URLSearchParams(location.search).get("lang");
           var saved = localStorage.getItem("instalyze.locale");
-          var detected = (navigator.languages || [navigator.language]).some(function (language) {
-            return /^id\b/i.test(language);
-          }) ? "id" : "en";
           var chosen = urlLang === "id" || urlLang === "en"
             ? urlLang
-            : saved === "id" || saved === "en" ? saved : detected;
+            : saved === "id" || saved === "en" ? saved : "id";
           document.documentElement.lang = chosen;
         } catch (error) {
           document.documentElement.lang = "id";
@@ -40,15 +33,20 @@
     <meta property="og:title" content="instalyze - Cek Unfollowers dan Mutual Instagram" />
     <meta
       property="og:description"
-      content="Cek akun Instagram yang tidak follow back dan mutual followers dari export JSON. Find Instagram unfollowers and mutuals locally in your browser."
+      content="Upload ZIP atau file JSON Instagram untuk cek unfollowers, mutual followers, dan following. Diproses lokal di browser tanpa upload data."
     />
     <meta property="og:url" content="https://instalyze.ghaniyyirrahmans.me/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo instalyze untuk cek unfollowers Instagram dari file JSON" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="instalyze - Cek Unfollowers dan Mutual Instagram" />
     <meta
       name="twitter:description"
-      content="Cek siapa yang tidak follow back Instagram. Find Instagram unfollowers, mutual followers, followers, and following from JSON files."
+      content="Cek unfollowers dan mutual followers Instagram dari file JSON. Diproses di browser, tanpa upload data."
     />
+    <meta name="twitter:image" content="https://instalyze.ghaniyyirrahmans.me/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
