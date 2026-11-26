@@ -16,6 +16,8 @@ const id = {
   "locale.label": "Bahasa",
   "locale.id": "ID",
   "locale.en": "EN",
+  "theme.light": "Mode terang",
+  "theme.dark": "Mode gelap",
 
   "hero.title": "Analisis followers dan following dari file JSON Instagram.",
   "hero.summary":

@@ -16,6 +16,8 @@ const en = {
   "locale.label": "Language",
   "locale.id": "ID",
   "locale.en": "EN",
+  "theme.light": "Light mode",
+  "theme.dark": "Dark mode",
 
   "hero.title": "Analyze Instagram followers and following from JSON files.",
   "hero.summary":

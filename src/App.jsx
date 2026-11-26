@@ -3,7 +3,9 @@ import {
   CircleHelp,
   FileJson,
   Github,
+  Moon,
   ShieldCheck,
+  Sun,
 } from "lucide-react";
 import { RESOURCE_LINKS } from "./config.js";
 import { useInstagramData } from "./hooks/useInstagramData.js";
@@ -20,6 +22,24 @@ import UploadSection from "./components/UploadSection.jsx";
 export default function App() {
   const { locale, setLocale, t } = useLocale();
   const store = useInstagramData(t);
+
+  const [theme, setTheme] = useState(() => {
+    if (typeof window === "undefined") return "light";
+    try {
+      const saved = window.localStorage.getItem("instalyze.theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch {}
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem("instalyze.theme", theme);
+    } catch {}
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
 
   const [activeTab, setActiveTab] = useState("notFollowingBack");
   const [query, setQuery] = useState("");
@@ -87,6 +107,17 @@ export default function App() {
           </a>
         </nav>
         <LocaleSwitcher locale={locale} setLocale={setLocale} t={t} />
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-pressed={theme === "dark"}
+          aria-label={theme === "dark" ? t("theme.light") : t("theme.dark")}
+          title={theme === "dark" ? t("theme.light") : t("theme.dark")}
+          onClick={toggleTheme}
+        >
+          {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+          <span className="sr-only">{theme === "dark" ? t("theme.light") : t("theme.dark")}</span>
+        </button>
       </header>
 
       <main className="workspace">
